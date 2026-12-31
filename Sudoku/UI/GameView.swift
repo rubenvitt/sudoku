@@ -324,6 +324,7 @@ struct GameView: View {
         if game.isSolved {
             try? store.deleteGame() // a leftover save only offers a finished game once more
             isBestTime = store.updateStatistics { $0.recordSolve(game) } ?? false // no badge for a record that wasn't kept
+            try? store.recordDaily(game) // without it the daily card offers the puzzle again
             return
         }
         if game.isFull { game.markErrors() }

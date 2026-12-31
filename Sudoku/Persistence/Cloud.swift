@@ -32,6 +32,7 @@ enum CloudKey {
     static let game = "game"
     static let statistics = "statistics"
     static let practice = "practice"
+    static let daily = "daily"
     /// Larger values stay on this device: iCloud takes at most 1 MB per app, for all keys together.
     static let maximumSize = 800_000
 }

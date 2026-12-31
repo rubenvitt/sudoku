@@ -26,6 +26,20 @@ final class SmokeTests: XCTestCase {
         XCTAssertFalse(next.exists, "a fresh exercise")
     }
 
+    /// Menu → today's puzzle → back: the card then goes on with it instead of starting it again.
+    @MainActor
+    func testDailyPuzzleStartsAndContinues() {
+        let app = launch(["-uiTestFixedPuzzle"])
+        let card = app.buttons["daily"]
+        scrollTo(card, in: app).tap()
+        XCTAssertTrue(app.buttons["Zeile 1, Spalte 3, leer"].waitForExistence(timeout: 5))
+        app.navigationBars.buttons["Sudoku"].tap()
+        XCTAssertTrue(scrollTo(card, in: app).waitForExistence(timeout: 5))
+        XCTAssertTrue((card.value as? String)?.hasPrefix("Leicht · ") == true, "the card shows the running game")
+        card.tap()
+        XCTAssertTrue(app.buttons["Zeile 1, Spalte 3, leer"].waitForExistence(timeout: 5), "no discard question")
+    }
+
     /// Swipes up until `element` can be tapped, for screens taller than the device.
     @MainActor
     private func scrollTo(_ element: XCUIElement, in app: XCUIApplication) -> XCUIElement {
@@ -139,7 +153,7 @@ final class SmokeTests: XCTestCase {
         sleep(1)
         attachScreenshot("4-Tipp")
 
-        app.navigationBars.buttons.firstMatch.tap()
+        app.navigationBars.buttons["Sudoku"].tap()
         XCTAssertTrue(app.buttons["continue"].waitForExistence(timeout: 5))
         attachScreenshot("5-Menü")
 
@@ -275,7 +289,7 @@ final class SmokeTests: XCTestCase {
         pickVariant("classic", in: app) // also checks that the variant card and tiles carry their identifiers
         app.buttons["difficulty-easy"].tap()
         XCTAssertTrue(app.buttons["cell-2"].waitForExistence(timeout: 5))
-        app.navigationBars.buttons.firstMatch.tap()
+        app.navigationBars.buttons["Sudoku"].tap()
         app.buttons["statistics"].tap()
         let row = app.descendants(matching: .any)["statistics-easy"]
         XCTAssertTrue(row.waitForExistence(timeout: 5))

@@ -51,6 +51,27 @@ final class CloudSyncTests: XCTestCase {
         XCTAssertEqual(pad.mergeFromCloud(), [], "nothing new the second time")
     }
 
+    /// Solved on the phone, the day shows as solved on the iPad; solved on both offline, both keep the faster solve.
+    func testDailyResultsMoveAndAgree() throws {
+        let phone = device("phone")
+        var game = Game(puzzle: StoreTests.puzzle.on(day: "2027-01-11"))
+        game.elapsed = 300
+        try phone.recordDaily(game)
+        let pad = device("pad")
+        XCTAssertEqual(pad.mergeFromCloud(), .progress)
+        XCTAssertEqual(pad.loadDailyResults()["2027-01-11"]?.elapsed, 300)
+
+        let offline = device("offline", online: false)
+        game.elapsed = 200
+        try offline.recordDaily(game)
+        let back = sameDevice(offline)
+        XCTAssertEqual(back.mergeFromCloud(), [], "the faster solve stays and goes up")
+        XCTAssertEqual(back.loadDailyResults()["2027-01-11"]?.elapsed, 200)
+        XCTAssertEqual(phone.mergeFromCloud(), .progress)
+        XCTAssertEqual(phone.loadDailyResults()["2027-01-11"]?.elapsed, 200)
+        XCTAssertEqual(phone.mergeFromCloud(), [], "nothing new the second time")
+    }
+
     func testANewerGameOnThisDeviceWinsAndGoesUp() throws {
         let phone = device("phone")
         try phone.save(Game(puzzle: StoreTests.puzzle), at: earlier)

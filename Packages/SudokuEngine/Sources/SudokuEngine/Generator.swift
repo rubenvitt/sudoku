@@ -3,12 +3,20 @@ public struct Puzzle: Codable, Hashable, Sendable {
     public let givens: Grid
     public let solution: Grid
     public let difficulty: Difficulty
+    /// The calendar day ("2026-12-31") when this is that day's puzzle (`Daily`); nil for every other puzzle.
+    public let day: String?
 
-    public init(variant: Variant, givens: Grid, solution: Grid, difficulty: Difficulty) {
+    public init(variant: Variant, givens: Grid, solution: Grid, difficulty: Difficulty, day: String? = nil) {
         self.variant = variant
         self.givens = givens
         self.solution = solution
         self.difficulty = difficulty
+        self.day = day
+    }
+
+    /// The same puzzle as the daily puzzle of `day`.
+    public func on(day: String) -> Puzzle {
+        Puzzle(variant: variant, givens: givens, solution: solution, difficulty: difficulty, day: day)
     }
 }
 

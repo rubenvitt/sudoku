@@ -87,6 +87,28 @@ struct Store: Sendable {
         push(solved, forKey: CloudKey.practice)
     }
 
+    private var dailyURL: URL { directory.appending(path: "daily.json") }
+    private var dailyResultsURL: URL { directory.appending(path: "daily-results.json") }
+
+    /// The last generated daily puzzle, so a relaunch on the same day doesn't generate it again. Missing or corrupt means none.
+    func loadDaily() -> Puzzle? { load(Puzzle.self, from: dailyURL) }
+
+    func saveDaily(_ puzzle: Puzzle) throws { try write(puzzle, to: dailyURL) }
+
+    /// Solved daily puzzles by day. Missing or corrupt means none solved yet.
+    func loadDailyResults() -> [String: DailyResult] { load([String: DailyResult].self, from: dailyResultsURL) ?? [:] }
+
+    /// Keeps the first solve of a day; solving it again (from an old save) doesn't replace it. Goes to iCloud too, so the
+    /// other devices show the day as solved.
+    func recordDaily(_ game: Game) throws {
+        guard let day = game.puzzle.day else { return }
+        var results = loadDailyResults()
+        guard results[day] == nil else { return }
+        results[day] = DailyResult(elapsed: game.elapsed, hints: game.hintsUsed)
+        try write(results, to: dailyResultsURL)
+        push(results, forKey: CloudKey.daily)
+    }
+
     /// Missing or corrupt means no games played yet.
     func loadStatistics() -> Statistics {
         guard let statistics = load(Statistics.self, from: statisticsURL) else { return Statistics() }
@@ -148,6 +170,14 @@ struct Store: Sendable {
         let mergedPractice = practice.merging(remotePractice, uniquingKeysWith: max)
         if mergedPractice != practice, (try? write(mergedPractice, to: practiceURL)) != nil { changes.insert(.progress) }
         if mergedPractice != remotePractice { push(mergedPractice, forKey: CloudKey.practice) }
+
+        // A day solved on two devices keeps the faster solve on both, so they agree and stop writing back and forth.
+        let daily = loadDailyResults()
+        let remoteDaily = cloud.data(forKey: CloudKey.daily)
+            .flatMap { try? JSONDecoder().decode([String: DailyResult].self, from: $0) } ?? [:]
+        let mergedDaily = daily.merging(remoteDaily) { $0.isFaster(than: $1) ? $0 : $1 }
+        if mergedDaily != daily, (try? write(mergedDaily, to: dailyResultsURL)) != nil { changes.insert(.progress) }
+        if mergedDaily != remoteDaily { push(mergedDaily, forKey: CloudKey.daily) }
         return changes
     }
 
