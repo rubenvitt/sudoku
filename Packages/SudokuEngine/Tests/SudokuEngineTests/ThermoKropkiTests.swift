@@ -148,7 +148,7 @@ final class KropkiTests: XCTestCase {
 }
 
 /// Every step of the solve keeps the solution's digits and ends on the solution.
-private func assertStepsAreCorrect(_ p: Puzzle, file: StaticString = #filePath, line: UInt = #line) {
+func assertStepsAreCorrect(_ p: Puzzle, file: StaticString = #filePath, line: UInt = #line) {
     var board = Board(p.givens, in: p.variant)
     while let step = board.nextStep() {
         if let placement = step.placement {

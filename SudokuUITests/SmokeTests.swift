@@ -247,6 +247,38 @@ final class SmokeTests: XCTestCase {
         XCTAssertTrue(app.buttons["practiseTechnique"].exists)
     }
 
+    /// Arrow and Sandwich games show their arrows and sums to VoiceOver and take digits like any other.
+    @MainActor
+    func testArrowAndSandwichGames() {
+        var app = launch(["-uiTestFixedPuzzle"])
+        pickVariant("arrow", in: app)
+        app.buttons["difficulty-easy"].tap()
+        let circle = app.buttons["Zeile 1, Spalte 4, leer, Pfeilkreis, Pfeil mit 2 Feldern, weiter in Zeile 1, Spalte 3"]
+        XCTAssertTrue(circle.waitForExistence(timeout: 5))
+        circle.tap()
+        app.buttons["Ziffer 6"].tap()
+        XCTAssertTrue(app.buttons["cell-3"].label.hasPrefix("Zeile 1, Spalte 4, 6, Pfeilkreis"), app.buttons["cell-3"].label)
+        XCTAssertTrue(app.buttons["cell-2"].label.contains("Pfeil, Feld 1 von 2, Kreis in Zeile 1, Spalte 4"),
+                      app.buttons["cell-2"].label)
+
+        // A fresh launch starts with an empty store, so the new game needs no discarding.
+        app.terminate()
+        app = launch(["-uiTestFixedPuzzle"])
+        pickVariant("sandwich", in: app)
+        app.buttons["difficulty-easy"].tap()
+        XCTAssertTrue(app.staticTexts["Sandwich-Summe Zeile 4: 13"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Sandwich-Summe Spalte 7: 35"].exists)
+        app.buttons["Zeile 1, Spalte 3, leer"].tap()
+        app.buttons["Ziffer 4"].tap()
+        XCTAssertTrue(app.buttons["Zeile 1, Spalte 3, 4"].waitForExistence(timeout: 5), "the grid takes taps inside the sums")
+        attachScreenshot("Sandwich")
+
+        // The app remembers the variant, and the other tests start classic games.
+        app.terminate()
+        app = launch(["-uiTestFixedPuzzle"])
+        pickVariant("classic", in: app)
+    }
+
     /// The statistics start empty and count a started game.
     @MainActor
     func testStatisticsCountAStartedGame() {

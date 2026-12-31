@@ -16,9 +16,10 @@ final class VariantTests: XCTestCase {
     }
 
     func testEveryVariantIsFoundByItsId() {
-        XCTAssertEqual(Variant.all.map(\.id), ["classic", "diagonal", "windoku", "jigsaw", "killer", "thermo", "kropki"])
+        XCTAssertEqual(Variant.all.map(\.id), ["classic", "diagonal", "windoku", "jigsaw", "killer", "thermo", "kropki",
+                                                 "arrow", "sandwich"])
         for variant in Variant.all { XCTAssertEqual(Variant.named(variant.id), variant) }
-        XCTAssertNil(Variant.named("arrow"))
+        XCTAssertNil(Variant.named("xv"))
     }
 
     func testVariantSurvivesSaving() throws {

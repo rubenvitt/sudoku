@@ -668,6 +668,64 @@
         }
       }
     },
+    "Arrow" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrow"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrow"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrow"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrow"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrow"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アロー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "애로우"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrow"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrow"
+          }
+        }
+      }
+    },
     "Auch beide Diagonalen enthalten 1 bis 9." : {
       "localizations" : {
         "de" : {
@@ -1365,6 +1423,64 @@
         }
       }
     },
+    "Die Zahl am Rand nennt die Summe der Ziffern zwischen der 1 und der 9 dieser Zeile oder Spalte." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Zahl am Rand nennt die Summe der Ziffern zwischen der 1 und der 9 dieser Zeile oder Spalte."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The number at the edge gives the sum of the digits between the 1 and the 9 of that row or column."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El número del borde indica la suma de los dígitos entre el 1 y el 9 de esa fila o columna."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le nombre au bord donne la somme des chiffres entre le 1 et le 9 de cette ligne ou colonne."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il numero sul bordo indica la somma delle cifre tra l’1 e il 9 di quella riga o colonna."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外側の数字は、その行または列の1と9の間にある数字の合計です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가장자리의 숫자는 그 행이나 열에서 1과 9 사이에 있는 숫자의 합입니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het getal aan de rand is de som van de cijfers tussen de 1 en de 9 van die rij of kolom."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O número na borda indica a soma dos dígitos entre o 1 e o 9 daquela linha ou coluna."
+          }
+        }
+      }
+    },
     "Die Ziffer muss im Kasten irgendwo in dieser Zeile stehen. Damit ist sie in der Zeile vergeben, auch außerhalb des Kastens. Mit Spalten geht es genauso, und ebenso von der Zeile zum Kasten." : {
       "localizations" : {
         "de" : {
@@ -1477,6 +1593,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O dígito se distribui por três casas, uma em cada uma das três linhas e das três colunas. Ele sai do resto dessas colunas. Nem toda linha precisa tocar as três colunas."
+          }
+        }
+      }
+    },
+    "Die Ziffern auf jedem Pfeil ergeben zusammen die Ziffer in seinem Kreis. Auf einem Pfeil dürfen sich Ziffern wiederholen, wo Zeile, Spalte und Kasten es erlauben." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Ziffern auf jedem Pfeil ergeben zusammen die Ziffer in seinem Kreis. Auf einem Pfeil dürfen sich Ziffern wiederholen, wo Zeile, Spalte und Kasten es erlauben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The digits on each arrow add up to the digit in its circle. Digits may repeat on an arrow where row, column and box allow it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los dígitos de cada flecha suman el dígito de su círculo. En una flecha los dígitos pueden repetirse donde la fila, la columna y el bloque lo permitan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les chiffres de chaque flèche font au total le chiffre de son cercle. Ils peuvent se répéter sur une flèche là où la ligne, la colonne et le bloc le permettent."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le cifre di ogni freccia fanno in totale la cifra nel suo cerchio. Su una freccia le cifre possono ripetersi dove riga, colonna e riquadro lo permettono."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "各矢印の数字の合計は、その丸の中の数字になります。行・列・ブロックが許せば、矢印の上で同じ数字を繰り返せます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "각 화살표 위 숫자의 합은 원 안의 숫자와 같습니다. 행, 열, 상자가 허용하면 화살표 위에서 같은 숫자가 반복될 수 있습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De cijfers op elke pijl tellen op tot het cijfer in de cirkel. Op een pijl mogen cijfers zich herhalen waar rij, kolom en blok het toelaten."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os dígitos de cada seta somam o dígito do seu círculo. Numa seta os dígitos podem se repetir onde linha, coluna e bloco permitirem."
           }
         }
       }
@@ -4561,6 +4735,122 @@
         }
       }
     },
+    "Pfeil, Feld %lld von %lld, Kreis in Zeile %lld, Spalte %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pfeil, Feld %1$lld von %2$lld, Kreis in Zeile %3$lld, Spalte %4$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "arrow, cell %1$lld of %2$lld, circle in row %3$lld, column %4$lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "flecha, casilla %1$lld de %2$lld, círculo en la fila %3$lld, columna %4$lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "flèche, case %1$lld sur %2$lld, cercle en ligne %3$lld, colonne %4$lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "freccia, cella %1$lld di %2$lld, cerchio nella riga %3$lld, colonna %4$lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "矢印、%2$lldマス中%1$lldマス目、丸は%3$lld行%4$lld列"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "화살표, %2$lld칸 중 %1$lld번째, 원은 %3$lld행 %4$lld열"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pijl, vakje %1$lld van %2$lld, cirkel in rij %3$lld, kolom %4$lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "seta, casa %1$lld de %2$lld, círculo na linha %3$lld, coluna %4$lld"
+          }
+        }
+      }
+    },
+    "Pfeilkreis, Pfeil mit %lld Feldern" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pfeilkreis, Pfeil mit %lld Feldern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "arrow circle, arrow of %lld cells"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "círculo de flecha, flecha de %lld casillas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cercle de flèche, flèche de %lld cases"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cerchio della freccia, freccia di %lld celle"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "矢印の丸、矢印は%lldマス"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "화살표 원, 화살표 %lld칸"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pijlcirkel, pijl van %lld vakjes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "círculo da seta, seta de %lld casas"
+          }
+        }
+      }
+    },
     "Pflaume" : {
       "localizations" : {
         "de" : {
@@ -4906,6 +5196,180 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sálvia"
+          }
+        }
+      }
+    },
+    "Sandwich" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sandwich"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sandwich"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sandwich"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sandwich"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sandwich"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サンドイッチ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "샌드위치"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sandwich"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sandwich"
+          }
+        }
+      }
+    },
+    "Sandwich-Summe Spalte %lld: %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sandwich-Summe Spalte %1$lld: %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sandwich sum, column %1$lld: %2$lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suma sándwich, columna %1$lld: %2$lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Somme sandwich, colonne %1$lld : %2$lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Somma sandwich, colonna %1$lld: %2$lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サンドイッチの合計、%1$lld列目: %2$lld"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "샌드위치 합, %1$lld열: %2$lld"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sandwichsom, kolom %1$lld: %2$lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soma sanduíche, coluna %1$lld: %2$lld"
+          }
+        }
+      }
+    },
+    "Sandwich-Summe Zeile %lld: %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sandwich-Summe Zeile %1$lld: %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sandwich sum, row %1$lld: %2$lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suma sándwich, fila %1$lld: %2$lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Somme sandwich, ligne %1$lld : %2$lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Somma sandwich, riga %1$lld: %2$lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サンドイッチの合計、%1$lld行目: %2$lld"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "샌드위치 합, %1$lld행: %2$lld"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sandwichsom, rij %1$lld: %2$lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soma sanduíche, linha %1$lld: %2$lld"
           }
         }
       }
