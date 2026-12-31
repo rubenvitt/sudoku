@@ -51,9 +51,28 @@ jobs:
             echo "No $DEVICE simulator available" >&2
             exit 1
           fi
+          xcrun simctl list devices available | grep -F "$UDID"
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
           # Boot first: a cold simulator can time out the first app launch in the UI tests
           xcrun simctl bootstatus "$UDID" -b
-          xcodebuild test -scheme Sudoku -destination "id=$UDID" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO
+          # A hang must end before the job's timeout, or GitHub keeps no log at all: stop xcodebuild after 35 minutes,
+          # and let a single stuck test fail on its own after 10.
+          ( sleep 2100; echo "::error::xcodebuild still running after 35 minutes, stopping it"; pkill -INT xcodebuild; sleep 60; pkill -9 xcodebuild ) &
+          WATCHDOG=$!
+          set +e
+          xcodebuild test -scheme Sudoku -destination "id=$UDID" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 600 \
+            -resultBundlePath "$RUNNER_TEMP/Sudoku.xcresult"
+          STATUS=$?
+          kill "$WATCHDOG" 2>/dev/null
+          exit $STATUS
+      - name: What the tests did
+        if: failure()
+        run: |
+          xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/Sudoku.xcresult" --compact || true
+          xcrun xcresulttool get test-results tests --path "$RUNNER_TEMP/Sudoku.xcresult" --compact | head -c 20000 || true
+          xcrun simctl spawn "$UDID" log show --last 10m --style compact \
+            --predicate 'process == "Sudoku" OR process CONTAINS "XCTRunner" OR process == "testmanagerd"' | tail -300 || true
 
   # The main ruleset requires a check named "app"; it passes only when every device passed.
   app:
