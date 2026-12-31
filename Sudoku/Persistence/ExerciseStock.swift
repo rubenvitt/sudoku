@@ -35,6 +35,9 @@ final class ExerciseStock {
         return base?.transformed(using: &rng)
     }
 
+    /// Picks up ticks merged in from another device.
+    func reloadProgress() { solved = store.loadPractice() }
+
     func recordSolved(_ technique: Technique) {
         solved["\(technique)", default: 0] += 1
         try? store.savePractice(solved) // a lost file only resets the ticks
