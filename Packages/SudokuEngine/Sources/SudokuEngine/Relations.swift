@@ -98,7 +98,7 @@ enum Thermometers {
     }
 
     /// Whether a diagonal step from `a` to `b` crosses a diagonal step of `paths` through the other two cells of their square.
-    private static func crosses(_ a: Int, _ b: Int, _ paths: [[Int]]) -> Bool {
+    static func crosses(_ a: Int, _ b: Int, _ paths: [[Int]]) -> Bool {
         guard a / 9 != b / 9 && a % 9 != b % 9 else { return false }
         let other: Set = [a / 9 * 9 + b % 9, b / 9 * 9 + a % 9]
         return paths.contains { path in zip(path, path.dropFirst()).contains { Set([$0, $1]) == other } }

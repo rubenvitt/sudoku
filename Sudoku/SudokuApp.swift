@@ -16,7 +16,7 @@ struct SudokuApp: App {
         if ProcessInfo.processInfo.arguments.contains("-uiTestFixedPuzzle") {
             store = Store(directory: FileManager.default.temporaryDirectory.appending(path: UUID().uuidString))
             fixed = UITestFixtures.classic
-            fixedVariants = [UITestFixtures.killer, UITestFixtures.jigsaw]
+            fixedVariants = [UITestFixtures.killer, UITestFixtures.jigsaw, UITestFixtures.arrow, UITestFixtures.sandwich]
         } else {
             store = .applicationSupport
             fixed = nil

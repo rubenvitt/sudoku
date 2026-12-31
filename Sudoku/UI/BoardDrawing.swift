@@ -136,3 +136,55 @@ extension Variant {
         return nil
     }
 }
+
+/// Arrows, shared by the board and the menu's miniatures.
+extension Variant {
+    /// A ring in each arrow's circle cell, a line from the ring through the centres of the shaft and a head at its tip,
+    /// `side` points wide.
+    func drawArrows(in context: GraphicsContext, side: CGFloat, color: Color, lineWidth: CGFloat? = nil) {
+        let step = side / 9
+        let width = lineWidth ?? max(1, step * 0.06)
+        func centre(_ cell: Int) -> CGPoint {
+            CGPoint(x: (CGFloat(cell % 9) + 0.5) * step, y: (CGFloat(cell / 9) + 0.5) * step)
+        }
+        let radius = step * 0.4
+        let style = StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round)
+        for arrow in arrows {
+            guard let first = arrow.shaft.first, let tip = arrow.shaft.last else { continue }
+            let middle = centre(arrow.circle)
+            context.stroke(Path(ellipseIn: CGRect(x: middle.x - radius, y: middle.y - radius, width: radius * 2, height: radius * 2)),
+                           with: .color(color), style: style)
+            // The shaft leaves the ring on its edge, towards the first cell.
+            let toward = centre(first)
+            let length = hypot(toward.x - middle.x, toward.y - middle.y)
+            var shaft = Path()
+            shaft.move(to: CGPoint(x: middle.x + (toward.x - middle.x) / length * radius,
+                                   y: middle.y + (toward.y - middle.y) / length * radius))
+            for cell in arrow.shaft { shaft.addLine(to: centre(cell)) }
+            // The head points the way the last step goes.
+            let end = centre(tip)
+            let before = arrow.shaft.count > 1 ? centre(arrow.shaft[arrow.shaft.count - 2]) : middle
+            let angle = atan2(end.y - before.y, end.x - before.x)
+            let head = step * 0.22
+            for turn in [CGFloat.pi * 0.8, -CGFloat.pi * 0.8] {
+                shaft.move(to: end)
+                shaft.addLine(to: CGPoint(x: end.x + cos(angle + turn) * head, y: end.y + sin(angle + turn) * head))
+            }
+            context.stroke(shaft, with: .color(color), style: style)
+        }
+    }
+
+    /// The arrow `cell` lies on: whether it is the circle, and otherwise its place on the shaft counted from the circle.
+    func arrowPlace(of cell: Int) -> (arrow: Arrow, place: Int?)? {
+        for arrow in arrows {
+            if arrow.circle == cell { return (arrow, nil) }
+            if let i = arrow.shaft.firstIndex(of: cell) { return (arrow, i + 1) }
+        }
+        return nil
+    }
+
+    /// The Sandwich sum beside row `line` (0…8) or above column `line - 9`, if the puzzle shows one.
+    func sandwichSum(line: Int) -> Int? {
+        sandwiches.first { $0.line == line }?.sum
+    }
+}
