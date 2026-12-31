@@ -31,7 +31,7 @@ jobs:
 
   app-device:
     runs-on: xcode-27
-    timeout-minutes: 45
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:
@@ -42,10 +42,13 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/xcodegen
-      - name: Test on an ${{ matrix.device }} simulator
+      # Each step has its own timeout: a step that runs out still leaves its log, a job that runs out leaves none.
+      - name: Pick and boot an ${{ matrix.device }} simulator
+        timeout-minutes: 10
         env:
           DEVICE: ${{ matrix.device }}
         run: |
+          xcrun simctl list runtimes
           UDID=$(xcrun simctl list devices available -j | jq -r --arg device "$DEVICE" '[.devices[][] | select(.name | startswith($device))][0].udid')
           if [ -z "$UDID" ] || [ "$UDID" = null ]; then
             echo "No $DEVICE simulator available" >&2
@@ -54,25 +57,25 @@ jobs:
           xcrun simctl list devices available | grep -F "$UDID"
           echo "UDID=$UDID" >> "$GITHUB_ENV"
           # Boot first: a cold simulator can time out the first app launch in the UI tests
-          xcrun simctl bootstatus "$UDID" -b
-          # A hang must end before the job's timeout, or GitHub keeps no log at all: stop xcodebuild after 35 minutes,
-          # and let a single stuck test fail on its own after 10.
-          ( sleep 2100; echo "::error::xcodebuild still running after 35 minutes, stopping it"; pkill -INT xcodebuild; sleep 60; pkill -9 xcodebuild ) &
-          WATCHDOG=$!
-          set +e
-          xcodebuild test -scheme Sudoku -destination "id=$UDID" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO \
-            -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 600 \
+          date; xcrun simctl bootstatus "$UDID" -b; date
+      - name: Build for testing
+        timeout-minutes: 25
+        run: |
+          xcodebuild build-for-testing -scheme Sudoku -destination "id=$UDID" -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO
+      - name: Test on the simulator
+        timeout-minutes: 30
+        run: |
+          xcodebuild test-without-building -scheme Sudoku -destination "id=$UDID" -derivedDataPath "$RUNNER_TEMP/dd" \
+            -parallel-testing-enabled NO -test-timeouts-enabled YES \
+            -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 600 \
             -resultBundlePath "$RUNNER_TEMP/Sudoku.xcresult"
-          STATUS=$?
-          kill "$WATCHDOG" 2>/dev/null
-          exit $STATUS
       - name: What the tests did
         if: failure()
+        timeout-minutes: 5
         run: |
           xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/Sudoku.xcresult" --compact || true
           xcrun xcresulttool get test-results tests --path "$RUNNER_TEMP/Sudoku.xcresult" --compact | head -c 20000 || true
-          xcrun simctl spawn "$UDID" log show --last 10m --style compact \
-            --predicate 'process == "Sudoku" OR process CONTAINS "XCTRunner" OR process == "testmanagerd"' | tail -300 || true
 
   # The main ruleset requires a check named "app"; it passes only when every device passed.
   app:
