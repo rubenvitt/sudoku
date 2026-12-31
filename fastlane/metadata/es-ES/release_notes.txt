@@ -1,3 +1,3 @@
 • Dos variantes nuevas: Arrow, en la que las cifras de una flecha suman la cifra de su círculo, y Sandwich, en la que las sumas fuera del tablero indican cuánto suman las cifras entre el 1 y el 9. Las pistas también explican las sumas de flechas y de Sandwich.
 • Sudoku del día: uno nuevo cada día, el mismo para todos. Se complica a lo largo de la semana y el domingo es el más difícil.
-• iCloud: la partida en curso, las estadísticas y las técnicas practicadas se sincronizan entre el iPhone y el iPad.
+• iCloud: la partida en curso, las estadísticas, los sudokus del día resueltos y las técnicas practicadas se sincronizan entre el iPhone y el iPad.

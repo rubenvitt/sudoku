@@ -1,3 +1,3 @@
 • Twee nieuwe varianten: Arrow, waarbij de cijfers op een pijl samen het cijfer in de cirkel vormen, en Sandwich, waarbij sommen buiten het rooster aangeven hoeveel de cijfers tussen de 1 en de 9 samen zijn. De tips leggen ook pijl- en sandwichsommen uit.
 • Dagpuzzel: elke dag een nieuwe puzzel, voor iedereen dezelfde. In de loop van de week wordt hij moeilijker, op zondag is hij het pittigst.
-• iCloud: je lopende spel, statistieken en geoefende technieken blijven gelijk tussen iPhone en iPad.
+• iCloud: je lopende spel, statistieken, opgeloste dagpuzzels en geoefende technieken blijven gelijk tussen iPhone en iPad.

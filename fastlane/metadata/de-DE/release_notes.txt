@@ -1,3 +1,3 @@
 • Zwei neue Varianten: Arrow, bei dem die Ziffern auf einem Pfeil die Ziffer im Kreis ergeben, und Sandwich, bei dem Summen am Rand verraten, was die Ziffern zwischen der 1 und der 9 zusammen ergeben. Die Tipps erklären auch Pfeil- und Sandwich-Summen.
 • Tagesrätsel: Jeden Tag gibt es ein neues Rätsel, für alle dasselbe. Über die Woche wird es schwerer, sonntags ist es am kniffligsten.
-• iCloud: Laufendes Spiel, Statistik und geübte Techniken gleichen sich zwischen iPhone und iPad ab.
+• iCloud: Laufendes Spiel, Statistik, gelöste Tagesrätsel und geübte Techniken gleichen sich zwischen iPhone und iPad ab.
