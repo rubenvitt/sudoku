@@ -81,6 +81,14 @@ public struct Game: Codable, Sendable {
 
     public var canUndo: Bool { !undoStack.isEmpty }
     public var canRedo: Bool { !redoStack.isEmpty }
+
+    /// The same position without undo and redo, small enough to travel to another device.
+    public var withoutHistory: Game {
+        var copy = self
+        copy.undoStack = []
+        copy.redoStack = []
+        return copy
+    }
     public var isFull: Bool { entries.isComplete }
     public var isSolved: Bool { entries == puzzle.solution }
 

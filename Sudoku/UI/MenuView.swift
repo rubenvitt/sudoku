@@ -90,6 +90,7 @@ struct MenuView: View {
         }
         .background(Color(.systemGroupedBackground))
         .onAppear { saved = store.loadGame() }
+        .onReceive(NotificationCenter.default.publisher(for: .cloudGameDidChange)) { _ in saved = store.loadGame() }
         .onChange(of: variantID, initial: true) { stock.fillAll(variant) }
         .confirmationDialog("Aktuelles Spiel verwerfen?", isPresented: .init(
             get: { pendingDiscard != nil }, set: { if !$0 { pendingDiscard = nil } }

@@ -27,6 +27,9 @@ struct StatisticsView: View {
             }
         }
         .onAppear { statistics = store.loadStatistics() }
+        .onReceive(NotificationCenter.default.publisher(for: .cloudProgressDidChange)) { _ in
+            statistics = store.loadStatistics()
+        }
     }
 
     private var list: some View {
@@ -52,10 +55,10 @@ struct StatisticsView: View {
         .confirmationDialog("Alle Statistiken löschen?", isPresented: $confirmingReset, titleVisibility: .visible) {
             Button("Zurücksetzen", role: .destructive) {
                 // Shown as reset only once saved: a failed write keeps the numbers that will load next time.
-                if (try? store.saveStatistics(Statistics())) != nil { statistics = Statistics() }
+                if let reset = try? store.resetStatistics() { statistics = reset }
             }
         } message: {
-            Text("Gelöste Rätsel, Zeiten und Bestzeiten gehen dabei verloren.")
+            Text("Gelöste Rätsel, Zeiten und Bestzeiten gehen dabei verloren, auch auf deinen anderen Geräten.")
         }
     }
 

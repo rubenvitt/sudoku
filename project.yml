@@ -32,6 +32,11 @@ targets:
     dependencies:
       - package: SudokuEngine
         product: SudokuEngine
+    # iCloud key-value storage for the saved game, statistics and practice progress (Sudoku/Persistence/Cloud.swift).
+    entitlements:
+      path: Sudoku/Sudoku.entitlements
+      properties:
+        com.apple.developer.ubiquity-kvstore-identifier: $(TeamIdentifierPrefix)$(CFBundleIdentifier)
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.rubeen.sudoku
