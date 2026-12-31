@@ -181,28 +181,39 @@ private struct Search {
         return true
     }
 
-    /// Once the 1 and the 9 of the cell's row or column are placed, the digits between them must still be able to reach
-    /// `sum`: each open cell there holds 2 to 8.
+    /// Whether the cell's row or column can still reach its Sandwich sum: for some place of the 1 and the 9 (where they
+    /// stand, or else any open cell), the placed digits between them plus 2 to 8 for each open cell there can add up to
+    /// `sum`. Exact once the line is full.
     private func fitsSandwich(row: Bool, _ cell: Int, _ sum: Int, _ digit: UInt8) -> Bool {
         func value(_ i: Int) -> Int {
             let c = row ? cell / 9 * 9 + i : i * 9 + cell % 9
             return c == cell ? Int(digit) : Int(cells[c])
         }
-        var one = -1, nine = -1
+        var placedOne = -1, placedNine = -1
         for i in 0..<9 {
             switch value(i) {
-            case 1: one = i
-            case 9: nine = i
+            case 1: placedOne = i
+            case 9: placedNine = i
             default: break
             }
         }
-        guard one >= 0, nine >= 0 else { return true }
-        var total = 0, open = 0
-        for i in min(one, nine) + 1 ..< max(one, nine) {
-            let d = value(i)
-            if d == 0 { open += 1 } else { total += d }
+        for p in 0..<9 where placedOne >= 0 ? p == placedOne : value(p) == 0 {
+            for direction in stride(from: -1, through: 1, by: 2) {
+                var total = 0, open = 0
+                var q = p + direction
+                while q >= 0 && q < 9 {
+                    let d = value(q)
+                    let canBeNine = placedNine >= 0 ? q == placedNine : d == 0
+                    if canBeNine && total + 2 * open <= sum && sum <= total + 8 * open { return true }
+                    // Past a placed 1 or 9 the line can't go on, nor once the cells between already add up to too much.
+                    if d == 1 || d == 9 { break }
+                    if d == 0 { open += 1 } else { total += d }
+                    if total + 2 * open > sum { break }
+                    q += direction
+                }
+            }
         }
-        return total + 2 * open <= sum && sum <= total + 8 * open
+        return false
     }
 
     /// Group candidates, minus digits that break a thermometer, dot, arrow or Sandwich sum or leave the cell's cage
