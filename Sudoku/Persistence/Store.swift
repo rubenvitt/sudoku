@@ -61,6 +61,26 @@ struct Store: Sendable {
 
     func savePractice(_ solved: [String: Int]) throws { try write(solved, to: practiceURL) }
 
+    private var dailyURL: URL { directory.appending(path: "daily.json") }
+    private var dailyResultsURL: URL { directory.appending(path: "daily-results.json") }
+
+    /// The last generated daily puzzle, so a relaunch on the same day doesn't generate it again. Missing or corrupt means none.
+    func loadDaily() -> Puzzle? { load(Puzzle.self, from: dailyURL) }
+
+    func saveDaily(_ puzzle: Puzzle) throws { try write(puzzle, to: dailyURL) }
+
+    /// Solved daily puzzles by day. Missing or corrupt means none solved yet.
+    func loadDailyResults() -> [String: DailyResult] { load([String: DailyResult].self, from: dailyResultsURL) ?? [:] }
+
+    /// Keeps the first solve of a day; solving it again (from an old save) doesn't replace it.
+    func recordDaily(_ game: Game) throws {
+        guard let day = game.puzzle.day else { return }
+        var results = loadDailyResults()
+        guard results[day] == nil else { return }
+        results[day] = DailyResult(elapsed: game.elapsed, hints: game.hintsUsed)
+        try write(results, to: dailyResultsURL)
+    }
+
     /// Missing or corrupt means no games played yet.
     func loadStatistics() -> Statistics { load(Statistics.self, from: statisticsURL) ?? Statistics() }
 

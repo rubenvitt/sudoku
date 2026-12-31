@@ -28,8 +28,9 @@ extension Variant {
 }
 
 extension Puzzle {
-    /// "Schwer", or "Diagonal · Schwer" for every variant but the classic one.
+    /// "Schwer", or "Diagonal · Schwer" for every variant but the classic one, and "Tagesrätsel · Schwer" for a daily puzzle.
     var label: String {
-        variant == .classic ? difficulty.title : "\(variant.title) · \(difficulty.title)"
+        let kind = variant == .classic ? difficulty.title : "\(variant.title) · \(difficulty.title)"
+        return day == nil ? kind : String(localized: "Tagesrätsel · \(kind)")
     }
 }
