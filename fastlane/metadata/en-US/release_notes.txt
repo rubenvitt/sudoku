@@ -1,5 +1,3 @@
-• Four new variants: Jigsaw, with irregular regions instead of boxes; Killer, with cages whose digits add up to a given sum; Thermo, with thermometers along which the digits rise; and Kropki, with white and black dots between neighbouring cells. Hints also explain cage sums, the rule of 45, thermometers and dots.
-• Practice techniques: every solving technique can now be trained in short exercises, also straight from a hint.
-• Statistics: solved puzzles, times and best times for each variant and level at a glance.
-• A new variant picker in the menu, and in a game the info button explains the rule at any time.
-• Sudoku now also speaks Japanese, Korean, Dutch and Portuguese (Brazil), including every hint explanation.
+• Two new variants: Arrow, where the digits along an arrow add up to the digit in its circle, and Sandwich, where clues outside the grid give the sum of the digits between the 1 and the 9. Hints also explain arrow and sandwich sums.
+• Daily Puzzle: a new puzzle every day, the same for everyone. It gets harder through the week and is trickiest on Sunday.
+• iCloud: your current game, statistics, solved daily puzzles and practiced techniques stay in sync between iPhone and iPad.

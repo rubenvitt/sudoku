@@ -13,10 +13,11 @@ ERRORI SOLO QUANDO LO CHIEDI
 L’app non ti dice nulla se non lo chiedi. Le cifre sbagliate vengono segnate solo quando tocchi Verifica.
 
 LA TUA PARTITA TI ASPETTA
-Ogni mossa viene salvata subito. Chiudi l’app quando vuoi e riprendi esattamente da dove avevi lasciato.
+Ogni mossa viene salvata subito. Chiudi l’app quando vuoi e riprendi esattamente da dove avevi lasciato. Con iCloud, partita, statistiche e tecniche allenate ti seguono sull’altro iPhone o iPad.
 
 INOLTRE
-• Sette varianti: classico, diagonale, Windoku, Jigsaw, Killer, Thermo e Kropki
+• Nove varianti: classico, diagonale, Windoku, Jigsaw, Killer, Thermo, Kropki, Arrow e Sandwich
+• Sudoku del giorno: uno nuovo ogni giorno, uguale per tutti
 • Palestra: allena ogni tecnica risolutiva da sola
 • Statistiche con tempi e tempi migliori per variante
 • Note per i candidati, le cifre uguali vengono evidenziate
@@ -25,4 +26,4 @@ INOLTRE
 • Modalità chiara e scura, supporto VoiceOver
 • Funziona completamente offline
 
-Acquisti una volta e hai tutto: niente pubblicità, niente acquisti in-app, nessun account, nessuna raccolta di dati.
+Gratis e senza sorprese: niente pubblicità, niente acquisti in-app, nessun account, nessuna raccolta di dati.

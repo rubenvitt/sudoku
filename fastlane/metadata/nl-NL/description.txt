@@ -13,10 +13,11 @@ FOUTEN ALLEEN ALS JE ERNAAR VRAAGT
 De app zegt niets ongevraagd. Verkeerde cijfers worden pas gemarkeerd als je op Controleer tikt.
 
 JE SPEL BLIJFT WAAR HET IS
-Elke zet wordt meteen bewaard. Sluit de app wanneer je wilt en ga later precies verder waar je was.
+Elke zet wordt meteen bewaard. Sluit de app wanneer je wilt en ga later precies verder waar je was. Met iCloud gaan je spel, statistieken en geoefende technieken mee naar je andere iPhone of iPad.
 
 VERDER
-• Zeven varianten: klassiek, diagonaal, Windoku, Jigsaw, Killer, Thermo en Kropki
+• Negen varianten: klassiek, diagonaal, Windoku, Jigsaw, Killer, Thermo, Kropki, Arrow en Sandwich
+• Dagpuzzel: elke dag een nieuwe puzzel, voor iedereen dezelfde
 • Oefenruimte: elke oplostechniek apart trainen
 • Statistieken met tijden en beste tijden per variant
 • Notities voor kandidaten, gelijke cijfers worden gemarkeerd
@@ -25,4 +26,4 @@ VERDER
 • Lichte en donkere modus, ondersteuning voor VoiceOver
 • Werkt volledig offline
 
-Eén keer kopen, alles erin: geen reclame, geen in-app-aankopen, geen account, geen gegevensverzameling.
+Gratis, zonder addertjes: geen reclame, geen in-app-aankopen, geen account, geen gegevensverzameling.

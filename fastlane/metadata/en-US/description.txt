@@ -13,10 +13,11 @@ MISTAKES ONLY WHEN YOU ASK
 The app never tells you anything unasked. Wrong digits are marked only when you tap Check.
 
 YOUR GAME STAYS WHERE IT IS
-Every move is saved instantly. Close the app whenever you like and pick up exactly where you left off.
+Every move is saved instantly. Close the app whenever you like and pick up exactly where you left off. With iCloud, your game, statistics and practiced techniques follow you to your other iPhone or iPad.
 
 ALSO
-• Seven variants: classic, Diagonal, Windoku, Jigsaw, Killer, Thermo and Kropki
+• Nine variants: classic, Diagonal, Windoku, Jigsaw, Killer, Thermo, Kropki, Arrow and Sandwich
+• Daily Puzzle: a new puzzle every day, the same for everyone
 • Practice room: train every solving technique on its own
 • Statistics with times and best times for each variant
 • Notes for candidates, matching digits are highlighted
@@ -25,4 +26,4 @@ ALSO
 • Light and dark mode, VoiceOver support
 • Works fully offline
 
-Buy once, get everything: no ads, no in-app purchases, no account, no data collection.
+Free, with no strings attached: no ads, no in-app purchases, no account, no data collection.

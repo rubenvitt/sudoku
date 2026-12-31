@@ -1,5 +1,3 @@
-• Quatro novas variantes: Jigsaw, com regiões irregulares em vez de blocos; Killer, com gaiolas cujos dígitos somam um total dado; Thermo, com termômetros ao longo dos quais os dígitos sobem; e Kropki, com pontos brancos e pretos entre casas vizinhas. As dicas também explicam as somas das gaiolas, a regra do 45, os termômetros e os pontos.
-• Praticar técnicas: cada técnica de resolução agora pode ser treinada em exercícios curtos, inclusive direto de uma dica.
-• Estatísticas: quebra-cabeças resolvidos, tempos e melhores tempos por variante e nível, num só olhar.
-• Nova escolha de variante no menu, e durante o jogo o botão de informação explica a regra a qualquer momento.
-• O Griffel Sudoku agora está em português, incluindo todas as explicações das dicas.
+• Duas novas variantes: Arrow, em que os números ao longo de uma seta somam o número do círculo, e Sandwich, em que as somas fora do tabuleiro mostram o total dos números entre o 1 e o 9. As dicas também explicam as somas das setas e do Sandwich.
+• Desafio do dia: um novo desafio por dia, o mesmo para todos. Fica mais difícil ao longo da semana e, no domingo, é o mais puxado.
+• iCloud: a partida em andamento, as estatísticas, os desafios do dia resolvidos e as técnicas praticadas ficam sincronizadas entre iPhone e iPad.

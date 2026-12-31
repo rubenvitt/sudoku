@@ -13,10 +13,11 @@ ERROS SÓ QUANDO VOCÊ PEDE
 O app não diz nada sem você perguntar. Números errados só são marcados quando você toca em Verificar.
 
 SEU JOGO FICA ONDE ESTÁ
-Cada jogada é salva na hora. Feche o app quando quiser e continue exatamente de onde parou.
+Cada jogada é salva na hora. Feche o app quando quiser e continue exatamente de onde parou. Com o iCloud, a partida, as estatísticas e as técnicas praticadas acompanham você no seu outro iPhone ou iPad.
 
 E MAIS
-• Sete variantes: clássico, diagonal, Windoku, Jigsaw, Killer, Thermo e Kropki
+• Nove variantes: clássico, diagonal, Windoku, Jigsaw, Killer, Thermo, Kropki, Arrow e Sandwich
+• Desafio do dia: um novo desafio por dia, o mesmo para todos
 • Sala de prática: treine cada técnica de resolução separadamente
 • Estatísticas com tempos e melhores tempos por variante
 • Notas para candidatos, números iguais ficam destacados
@@ -25,4 +26,4 @@ E MAIS
 • Modo claro e escuro, suporte a VoiceOver
 • Funciona totalmente offline
 
-Compre uma vez e tenha tudo: sem anúncios, sem compras dentro do app, sem conta, sem coleta de dados.
+Grátis e sem pegadinhas: sem anúncios, sem compras dentro do app, sem conta, sem coleta de dados.

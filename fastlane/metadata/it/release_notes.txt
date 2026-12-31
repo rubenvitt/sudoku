@@ -1,5 +1,3 @@
-• Quattro nuove varianti: Jigsaw, con zone irregolari al posto dei riquadri; Killer, con gabbie le cui cifre fanno in totale una somma data; Thermo, con termometri lungo i quali le cifre salgono; e Kropki, con punti bianchi e neri tra celle vicine. Gli aiuti spiegano anche le somme delle gabbie, la regola del 45, i termometri e i punti.
-• Esercitati sulle tecniche: ogni tecnica risolutiva ora si allena con brevi esercizi, anche direttamente da un aiuto.
-• Statistiche: sudoku risolti, tempi e tempi migliori per variante e livello a colpo d'occhio.
-• Nuova scelta della variante nel menu; durante la partita il pulsante info spiega la regola in qualsiasi momento.
-• Il sudoku ora parla anche giapponese, coreano, olandese e portoghese (Brasile), con tutte le spiegazioni degli aiuti.
+• Due nuove varianti: Arrow, in cui le cifre lungo una freccia sommano la cifra nel cerchio, e Sandwich, in cui le somme ai bordi indicano il totale delle cifre tra l’1 e il 9. Gli aiuti spiegano anche le somme di frecce e sandwich.
+• Sudoku del giorno: uno nuovo ogni giorno, uguale per tutti. Diventa più difficile nel corso della settimana e la domenica è il più tosto.
+• iCloud: partita in corso, statistiche, sudoku del giorno risolti e tecniche allenate si sincronizzano tra iPhone e iPad.

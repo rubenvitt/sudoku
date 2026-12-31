@@ -13,10 +13,11 @@ ERRORES SOLO SI LOS PIDES
 La app nunca te dice nada sin que se lo pidas. Las cifras incorrectas solo se marcan cuando tocas Comprobar.
 
 TU PARTIDA TE ESPERA
-Cada jugada se guarda al instante. Cierra la app cuando quieras y continúa justo donde lo dejaste.
+Cada jugada se guarda al instante. Cierra la app cuando quieras y continúa justo donde lo dejaste. Con iCloud, la partida, las estadísticas y las técnicas practicadas te acompañan a tu otro iPhone o iPad.
 
 ADEMÁS
-• Siete variantes: clásico, diagonal, Windoku, Jigsaw, Killer, Thermo y Kropki
+• Nueve variantes: clásico, diagonal, Windoku, Jigsaw, Killer, Thermo, Kropki, Arrow y Sandwich
+• Sudoku del día: uno nuevo cada día, el mismo para todos
 • Sala de práctica: entrena cada técnica de resolución por separado
 • Estadísticas con tiempos y mejores tiempos por variante
 • Notas para los candidatos, las cifras iguales se resaltan
@@ -25,4 +26,4 @@ ADEMÁS
 • Modo claro y oscuro, compatible con VoiceOver
 • Funciona completamente sin conexión
 
-Compra una vez y tenlo todo: sin anuncios, sin compras dentro de la app, sin cuenta y sin recopilación de datos.
+Gratis y sin trampas: sin anuncios, sin compras dentro de la app, sin cuenta y sin recopilación de datos.
