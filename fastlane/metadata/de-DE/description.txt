@@ -13,10 +13,11 @@ FEHLER NUR, WENN DU FRAGST
 Die App verrät dir nichts ungefragt. Erst wenn du „Prüfen“ tippst, werden falsche Ziffern markiert.
 
 DEIN SPIEL BLEIBT, WO ES IST
-Jeder Zug wird sofort gespeichert. Schließ die App, wann du willst – beim nächsten Öffnen geht es genau dort weiter.
+Jeder Zug wird sofort gespeichert. Schließ die App, wann du willst – beim nächsten Öffnen geht es genau dort weiter. Mit iCloud machst du auf deinem anderen iPhone oder iPad an derselben Stelle weiter, Statistik und geübte Techniken kommen mit.
 
 AUSSERDEM
-• Sieben Varianten: klassisch, Diagonal, Windoku, Jigsaw, Killer, Thermo und Kropki
+• Neun Varianten: klassisch, Diagonal, Windoku, Jigsaw, Killer, Thermo, Kropki, Arrow und Sandwich
+• Tagesrätsel: jeden Tag ein neues Rätsel, für alle dasselbe
 • Übungsraum: jede Lösungstechnik gezielt üben
 • Statistik mit Zeiten und Bestzeiten je Spielart
 • Notizen für Kandidaten, passende Ziffern werden hervorgehoben

@@ -1,5 +1,3 @@
-• Vier nieuwe varianten: Jigsaw, met grillige gebieden in plaats van blokken; Killer, met kooien waarvan de cijfers optellen tot een gegeven som; Thermo, met thermometers waarlangs de cijfers stijgen; en Kropki, met witte en zwarte stippen tussen buurvakjes. De tips leggen ook kooisommen, de 45-regel, thermometers en stippen uit.
-• Technieken oefenen: elke oplostechniek kun je nu gericht trainen met korte oefeningen, ook rechtstreeks vanuit een tip.
-• Statistieken: opgeloste puzzels, tijden en beste tijden per variant en niveau in één oogopslag.
-• Een nieuwe keuze van de variant in het menu, en tijdens het spel legt de infoknop de regel altijd uit.
-• Griffel Sudoku is nu ook in het Nederlands beschikbaar, inclusief alle uitleg bij de tips.
+• Twee nieuwe varianten: Arrow, waarbij de cijfers op een pijl samen het cijfer in de cirkel vormen, en Sandwich, waarbij sommen buiten het rooster aangeven hoeveel de cijfers tussen de 1 en de 9 samen zijn. De tips leggen ook pijl- en sandwichsommen uit.
+• Dagpuzzel: elke dag een nieuwe puzzel, voor iedereen dezelfde. In de loop van de week wordt hij moeilijker, op zondag is hij het pittigst.
+• iCloud: je lopende spel, statistieken en geoefende technieken blijven gelijk tussen iPhone en iPad.
