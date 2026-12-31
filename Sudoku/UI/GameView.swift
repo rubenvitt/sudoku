@@ -215,18 +215,21 @@ struct GameView: View {
     }
 
     private var board: some View {
-        GridView(game: game, selection: $selection, focus: focus, ink: ink)
-            .equatable()
-            .aspectRatio(1, contentMode: .fit)
-            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { gridFrame = $0 }
-            // Before `.frame`, so the layer covers exactly the grid and shares its coordinates.
-            .overlay {
-                ScribbleLayer(givens: givens, noteMode: noteMode, onInput: apply, inkColor: accent,
-                              onSelect: toggleSelection, onUndo: { history { $0.undo() } }, revisions: revisions,
-                              excluded: banner == nil ? .null
-                                  : bannerFrame.offsetBy(dx: -gridFrame.minX, dy: -gridFrame.minY))
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        // Sandwich sums stand outside the grid, so the grid and its Scribble layer shrink a little to make room.
+        SandwichFrame(variant: game.puzzle.variant) {
+            GridView(game: game, selection: $selection, focus: focus, ink: ink)
+                .equatable()
+                .aspectRatio(1, contentMode: .fit)
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { gridFrame = $0 }
+                // Before `.frame`, so the layer covers exactly the grid and shares its coordinates.
+                .overlay {
+                    ScribbleLayer(givens: givens, noteMode: noteMode, onInput: apply, inkColor: accent,
+                                  onSelect: toggleSelection, onUndo: { history { $0.undo() } }, revisions: revisions,
+                                  excluded: banner == nil ? .null
+                                      : bannerFrame.offsetBy(dx: -gridFrame.minX, dy: -gridFrame.minY))
+                }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     /// Tapping the selected cell again clears the selection, like a tap beside the grid.

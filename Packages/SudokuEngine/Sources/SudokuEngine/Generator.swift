@@ -28,8 +28,8 @@ public enum Generator {
         // Jigsaw puzzles get their own regions. Some admit no solution at all, so the search gives up on them early;
         // regions that work serve a few attempts, since finding them costs more than one attempt.
         let isJigsaw = variant.id == Variant.jigsaw.id
-        // Thermometers and dots are laid over a finished solution, so it comes first.
-        let isOverSolution = variant.id == Variant.thermo.id || variant.id == Variant.kropki.id
+        // Thermometers, dots, arrows and Sandwich sums are laid over a finished solution, so it comes first.
+        let isOverSolution = [Variant.thermo.id, Variant.kropki.id, Variant.arrow.id, Variant.sandwich.id].contains(variant.id)
         var layout = variant
         var attemptsLeftOnLayout = 0
         for _ in 0..<maxAttempts {
@@ -47,6 +47,10 @@ public enum Generator {
                 layout = variant.with(thermos: Thermometers.make(over: solution, using: &rng))
             } else if variant.id == Variant.kropki.id {
                 layout = variant.with(dots: KropkiDots.make(over: solution, using: &rng))
+            } else if variant.id == Variant.arrow.id {
+                layout = variant.with(arrows: Arrows.make(over: solution, using: &rng))
+            } else if variant.id == Variant.sandwich.id {
+                layout = variant.with(sandwiches: Sandwiches.make(over: solution, using: &rng))
             }
             var givens = solution
             var count = 81
@@ -55,8 +59,9 @@ public enum Generator {
                 guard count - pair.count >= minGivens else { break }
                 var trial = givens
                 for cell in pair { trial.cells[cell] = 0 }
-                // Jigsaw, Thermo and Kropki keep only puzzles the techniques solve, which proves them unique too: removal
-                // down to a bare unique grid would leave most of them needing guesses, and counting solutions takes long there.
+                // Jigsaw, Thermo, Kropki, Arrow and Sandwich keep only puzzles the techniques solve, which proves them unique
+                // too: removal down to a bare unique grid would leave most of them needing guesses, and counting solutions
+                // takes long there.
                 let keeps = isJigsaw || isOverSolution
                     ? Grader.solve(trial, in: layout).difficulty != nil
                     : Solver.countSolutions(trial, in: layout, limit: 2) == 1

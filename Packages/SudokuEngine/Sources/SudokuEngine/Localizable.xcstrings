@@ -291,6 +291,64 @@
         }
       }
     },
+    "%@ ergeben die Ziffern zwischen der 1 und der 9 zusammen %lld, also fällt dort weg, was dazu nicht passt." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ ergeben die Ziffern zwischen der 1 und der 9 zusammen %2$lld, also fällt dort weg, was dazu nicht passt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, the digits between the 1 and the 9 add up to %2$lld, so whatever doesn't fit drops out there."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, los dígitos entre el 1 y el 9 suman %2$lld, así que allí se descarta lo que no encaje."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, les chiffres entre le 1 et le 9 font %2$lld au total : on y retire donc ce qui ne convient pas."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ le cifre tra l’1 e il 9 fanno in totale %2$lld, quindi lì si elimina ciò che non torna."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@では、1と9の間の数字の合計が%2$lldなので、それに合わない候補が消えます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@에서 1과 9 사이 숫자의 합은 %2$lld입니다. 따라서 그에 맞지 않는 후보가 지워집니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ tellen de cijfers tussen de 1 en de 9 op tot %2$lld, dus valt daar weg wat er niet bij past."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, os dígitos entre o 1 e o 9 somam %2$lld, então sai dali o que não se encaixa."
+          }
+        }
+      }
+    },
     "%@ ist %lld oder %lld, und so oder so wird eines der anderen markierten Felder zur %lld, also fällt die %lld in allen Feldern weg, die beide sehen." : {
       "localizations" : {
         "de" : {
@@ -984,6 +1042,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Isso só é possível com %@, então sai dali o que não se encaixa."
+          }
+        }
+      }
+    },
+    "Die Ziffern auf dem markierten Pfeil ergeben zusammen die Ziffer in seinem Kreis, also fällt in seinen Feldern weg, was zu keiner solchen Summe passt." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Ziffern auf dem markierten Pfeil ergeben zusammen die Ziffer in seinem Kreis, also fällt in seinen Feldern weg, was zu keiner solchen Summe passt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The digits along the marked arrow add up to the digit in its circle, so whatever fits no such sum drops out of its cells."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los dígitos de la flecha marcada suman el dígito de su círculo, así que en sus casillas se descarta lo que no encaje en ninguna suma así."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les chiffres le long de la flèche marquée font au total le chiffre de son cercle : on retire donc de ses cases ce qui ne convient à aucune telle somme."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le cifre lungo la freccia segnata fanno in totale la cifra nel suo cerchio, quindi dalle sue caselle si elimina ciò che non torna con nessuna somma simile."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "印の付いた矢印に沿った数字の合計は、丸の中の数字になります。そのため、そのような合計に合わない候補は矢印のマスから消えます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "표시된 화살표 위 숫자의 합은 원 안의 숫자와 같습니다. 따라서 그런 합이 될 수 없는 후보는 화살표의 칸에서 지워집니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De cijfers langs de gemarkeerde pijl tellen op tot het cijfer in de cirkel, dus valt in de vakjes weg wat bij geen enkele zo'n som past."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os dígitos ao longo da seta marcada somam o dígito do seu círculo, então sai das suas casas o que não se encaixa em nenhuma soma assim."
           }
         }
       }
@@ -1684,6 +1800,64 @@
         }
       }
     },
+    "Pfeilsumme" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pfeilsumme"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrow sum"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suma de flecha"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Somme de flèche"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Somma della freccia"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "矢印の合計"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "화살표 합"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pijlsom"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soma da seta"
+          }
+        }
+      }
+    },
     "Reihe-Kasten-Check" : {
       "localizations" : {
         "de" : {
@@ -1738,6 +1912,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Interação linha-bloco"
+          }
+        }
+      }
+    },
+    "Sandwich-Summe" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sandwich-Summe"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sandwich sum"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suma sándwich"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Somme sandwich"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Somma sandwich"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サンドイッチの合計"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "샌드위치 합"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sandwichsom"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soma sanduíche"
           }
         }
       }

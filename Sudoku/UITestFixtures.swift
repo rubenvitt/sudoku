@@ -12,6 +12,28 @@ enum UITestFixtures {
         solution: solution,
         difficulty: .easy)
 
+    /// The classic puzzle with two arrows over its solution.
+    static let arrow = Puzzle(
+        variant: Variant(
+            id: Variant.arrow.id, rows: Variant.arrow.rows, columns: Variant.arrow.columns,
+            regions: Variant.arrow.regions, extras: [],
+            arrows: [Arrow(circle: 3, shaft: [2, 11]), Arrow(circle: 40, shaft: [49, 58])]),
+        givens: classic.givens,
+        solution: solution,
+        difficulty: .easy)
+
+    /// The classic puzzle with every Sandwich sum of its solution: rows first, then columns.
+    static let sandwich = Puzzle(
+        variant: Variant(
+            id: Variant.sandwich.id, rows: Variant.sandwich.rows, columns: Variant.sandwich.columns,
+            regions: Variant.sandwich.regions, extras: [],
+            sandwiches: [0, 0, 0, 13, 0, 3, 6, 0, 7, 19, 7, 9, 18, 20, 14, 35, 12, 15].enumerated().map {
+                Sandwich(line: $0.offset, sum: $0.element)
+            }),
+        givens: classic.givens,
+        solution: solution,
+        difficulty: .easy)
+
     /// Unique from the cages alone, without a single given.
     static let killer = Puzzle(
         variant: Variant(

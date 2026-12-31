@@ -16,7 +16,7 @@ public enum Difficulty: String, Codable, CaseIterable, Sendable {
 
 public enum Technique: Int, Comparable, CaseIterable, Sendable {
     // Ordered by difficulty: grading keeps the hardest technique used, by this order.
-    case nakedSingle, hiddenSingle, cageSum, thermo, kropki, intersection, rule45, nakedPair, hiddenPair, nakedTriple, xWing, swordfish, xyWing
+    case nakedSingle, hiddenSingle, cageSum, thermo, kropki, arrow, sandwich, intersection, rule45, nakedPair, hiddenPair, nakedTriple, xWing, swordfish, xyWing
 
     public var title: String { title(language: nil) }
 
@@ -28,6 +28,8 @@ public enum Technique: Int, Comparable, CaseIterable, Sendable {
         case .cageSum: localized("Käfigsumme", language)
         case .thermo: localized("Thermometer", language)
         case .kropki: localized("Kropki-Punkt", language)
+        case .arrow: localized("Pfeilsumme", language)
+        case .sandwich: localized("Sandwich-Summe", language)
         case .rule45: localized("45er-Regel", language)
         case .intersection: localized("Reihe-Kasten-Check", language)
         case .nakedPair: localized("Nacktes Paar", language)
@@ -43,7 +45,7 @@ public enum Technique: Int, Comparable, CaseIterable, Sendable {
 
     public var difficulty: Difficulty {
         switch self {
-        case .nakedSingle, .hiddenSingle, .cageSum, .thermo, .kropki: .easy
+        case .nakedSingle, .hiddenSingle, .cageSum, .thermo, .kropki, .arrow, .sandwich: .easy
         case .intersection, .rule45: .medium
         case .nakedPair, .hiddenPair, .nakedTriple: .hard
         case .xWing, .swordfish, .xyWing: .expert
@@ -135,6 +137,8 @@ struct Board {
         case .cageSum: sumRule(.cageSum, visit)
         case .thermo: thermo(visit)
         case .kropki: kropki(visit)
+        case .arrow: arrow(visit)
+        case .sandwich: sandwich(visit)
         case .intersection: intersection(visit)
         case .rule45: sumRule(.rule45, visit)
         case .nakedPair: nakedSubset(size: 2, .nakedPair, visit)

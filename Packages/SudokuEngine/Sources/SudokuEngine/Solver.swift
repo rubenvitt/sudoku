@@ -93,6 +93,11 @@ private struct Search {
     private let links: [[(other: Int, fits: [CandidateMask])]]
     /// Digits a thermometer leaves room for at the cell's place on it.
     private let bounds: [CandidateMask]
+    /// Per cell: the arrows it lies on, as indexes into `arrows`.
+    private let arrowsOf: [[Int]]
+    private let arrows: [Arrow]
+    /// Per cell: its row's and its column's Sandwich sum, -1 where the line has none.
+    private let sandwichOf: [(row: Int, column: Int)]
     private var valid = true
 
     init(_ grid: Grid, _ variant: Variant, limit: Int, maxNodes: Int = .max) {
@@ -113,6 +118,15 @@ private struct Search {
         cageOpen = variant.cages.map(\.cells.count)
         links = relationLinks(variant)
         bounds = thermoBounds(variant)
+        arrows = variant.arrows
+        var onArrow = [[Int]](repeating: [], count: 81)
+        for (a, arrow) in variant.arrows.enumerated() { for cell in arrow.cells { onArrow[cell].append(a) } }
+        arrowsOf = onArrow
+        var rowSum = [Int](repeating: -1, count: 9), columnSum = rowSum
+        for sandwich in variant.sandwiches {
+            if sandwich.isRow { rowSum[sandwich.line] = sandwich.sum } else { columnSum[sandwich.line - 9] = sandwich.sum }
+        }
+        sandwichOf = (0..<81).map { (row: rowSum[$0 / 9], column: columnSum[$0 % 9]) }
         for cell in 0..<81 where cells[cell] != 0 {
             let bit: CandidateMask = 1 << (cells[cell] - 1)
             if groupMask(cell) & bit == 0 || relationMask(cell) & bit == 0 { valid = false }
@@ -125,6 +139,7 @@ private struct Search {
                 cageOpen[k] -= 1
             }
         }
+        for cell in 0..<81 where cells[cell] != 0 && !fitsArrowsAndSandwiches(cell, cells[cell]) { valid = false }
         for k in cageSum.indices where !canMake(cageSum[k] - cageTotal[k], count: cageOpen[k], from: ~cageUsed[k] & 0x1FF) {
             valid = false
         }
@@ -142,9 +157,61 @@ private struct Search {
         return m
     }
 
-    /// Group candidates, minus digits that break a thermometer or dot or leave the cell's cage unable to reach its sum.
+    /// Whether `digit` in `cell` leaves its arrows able to add up and keeps the Sandwich sums of its row and column.
+    /// Loose while cells are open, exact once an arrow or a line is full, so a finished grid keeps every rule.
+    private func fitsArrowsAndSandwiches(_ cell: Int, _ digit: UInt8) -> Bool {
+        for a in arrowsOf[cell] {
+            let arrow = arrows[a]
+            let circle = arrow.circle == cell ? Int(digit) : Int(cells[arrow.circle])
+            var total = 0, open = 0
+            for c in arrow.shaft {
+                let d = c == cell ? Int(digit) : Int(cells[c])
+                if d == 0 { open += 1 } else { total += d }
+            }
+            // Open shaft cells hold 1 to 9 each; an open circle at most 9.
+            if circle == 0 {
+                if total + open > 9 { return false }
+            } else if circle < total + open || circle > total + 9 * open {
+                return false
+            }
+        }
+        let (rowSum, columnSum) = sandwichOf[cell]
+        if rowSum >= 0 && !fitsSandwich(row: true, cell, rowSum, digit) { return false }
+        if columnSum >= 0 && !fitsSandwich(row: false, cell, columnSum, digit) { return false }
+        return true
+    }
+
+    /// Once the 1 and the 9 of the cell's row or column are placed, the digits between them must still be able to reach
+    /// `sum`: each open cell there holds 2 to 8.
+    private func fitsSandwich(row: Bool, _ cell: Int, _ sum: Int, _ digit: UInt8) -> Bool {
+        func value(_ i: Int) -> Int {
+            let c = row ? cell / 9 * 9 + i : i * 9 + cell % 9
+            return c == cell ? Int(digit) : Int(cells[c])
+        }
+        var one = -1, nine = -1
+        for i in 0..<9 {
+            switch value(i) {
+            case 1: one = i
+            case 9: nine = i
+            default: break
+            }
+        }
+        guard one >= 0, nine >= 0 else { return true }
+        var total = 0, open = 0
+        for i in min(one, nine) + 1 ..< max(one, nine) {
+            let d = value(i)
+            if d == 0 { open += 1 } else { total += d }
+        }
+        return total + 2 * open <= sum && sum <= total + 8 * open
+    }
+
+    /// Group candidates, minus digits that break a thermometer, dot, arrow or Sandwich sum or leave the cell's cage
+    /// unable to reach its sum.
     private func mask(_ cell: Int) -> CandidateMask {
-        let m = groupMask(cell) & relationMask(cell)
+        var m = groupMask(cell) & relationMask(cell)
+        if !arrowsOf[cell].isEmpty || sandwichOf[cell].row >= 0 || sandwichOf[cell].column >= 0 {
+            for d in 1...9 where m & 1 << (d - 1) != 0 && !fitsArrowsAndSandwiches(cell, UInt8(d)) { m &= ~(1 << (d - 1)) }
+        }
         let k = cageOf[cell]
         guard k >= 0 else { return m }
         let free = ~cageUsed[k] & 0x1FF

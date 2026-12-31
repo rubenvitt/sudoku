@@ -108,6 +108,15 @@ struct GridView: View, Equatable {
                 label += ", " + String(localized: "weiter in Zeile \(next / 9 + 1), Spalte \(next % 9 + 1)")
             }
         }
+        if let found = variant.arrowPlace(of: index) {
+            let arrow = found.arrow
+            if let place = found.place {
+                label += ", " + String(localized: "Pfeil, Feld \(place) von \(arrow.shaft.count), Kreis in Zeile \(arrow.circle / 9 + 1), Spalte \(arrow.circle % 9 + 1)")
+            } else if let first = arrow.shaft.first {
+                label += ", " + String(localized: "Pfeilkreis, Pfeil mit \(arrow.shaft.count) Feldern")
+                label += ", " + String(localized: "weiter in Zeile \(first / 9 + 1), Spalte \(first % 9 + 1)")
+            }
+        }
         for dot in variant.dots where dot.cells.contains(index) {
             label += ", " + Self.describe(dot, from: index)
         }
@@ -167,7 +176,7 @@ struct GridView: View, Equatable {
     }
 
     /// Cells of the variant's extra groups (diagonals, windows) are tinted, so the extra rule is visible
-    /// without lines crossing the handwriting. Thermometers lie under the digits the same way.
+    /// without lines crossing the handwriting. Thermometers and arrows lie under the digits the same way.
     private var shading: some View {
         let variant = game.puzzle.variant
         let cells = Set(variant.extras.joined())
@@ -178,6 +187,7 @@ struct GridView: View, Equatable {
                 context.fill(Path(rect), with: .color(Color(.tertiarySystemFill)))
             }
             variant.drawThermos(in: context, side: size.width, color: Color(.systemGray4))
+            variant.drawArrows(in: context, side: size.width, color: Color(.systemGray2))
         }
     }
 
