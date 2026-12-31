@@ -29,8 +29,10 @@ jobs:
           xcodebuild test -scheme SudokuEngine -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO
         working-directory: Packages/SudokuEngine
 
+  # Simulator tests run on the GA image macos-26 with Xcode 26: on xcode-27 they stalled from 2026-12-31 (builds
+  # past 25 minutes, even checkout's cleanup hanging). Archives for TestFlight stay on Xcode 27 (testflight.yml).
   app-device:
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 75
     strategy:
       fail-fast: false
@@ -41,6 +43,11 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
+      - name: Use the newest Xcode 26
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          echo "DEVELOPER_DIR=$XCODE/Contents/Developer" >> "$GITHUB_ENV"
+          echo "Using $XCODE"
       - uses: ./.github/actions/xcodegen
       # Each step has its own timeout: a step that runs out still leaves its log, a job that runs out leaves none.
       - name: Pick and boot an ${{ matrix.device }} simulator
