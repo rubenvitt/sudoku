@@ -53,11 +53,11 @@ final class DailyTests: XCTestCase {
     /// keep the old behaviour for daily puzzles rather than updating these strings.
     func testPuzzlesArePinned() {
         let classic = Daily.puzzle(for: "2027-01-05")
-        XCTAssertEqual(classic.givens.text, "PIN-CLASSIC", "givens of 2027-01-05")
+        XCTAssertEqual(classic.givens.text, ".4..38...187.5234..6..1..95..8..34..4.......2..62..5..89..2..5..7438.619...47..3.", "givens of 2027-01-05")
         let killer = Daily.puzzle(for: "2027-01-19")
         XCTAssertEqual(killer.variant.id, Variant.killer.id)
         XCTAssertEqual(killer.givens.text + "|" + killer.variant.cages.map { "\($0.sum)" }.joined(separator: ","),
-                       "PIN-KILLER", "givens and cage sums of 2027-01-19")
+                       "..4.............4.....4.6.2.........9......2....3.....8..7.......................|11,13,21,25,20,14,25,28,16,12,14,15,15,10,16,28,11,9,25,5,13,12,19,13,8,7", "givens and cage sums of 2027-01-19")
     }
 
     func testDayIsOptionalInSavedPuzzles() throws {
