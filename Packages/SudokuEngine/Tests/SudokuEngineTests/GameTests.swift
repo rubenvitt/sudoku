@@ -79,6 +79,19 @@ final class GameTests: XCTestCase {
         XCTAssertEqual(game.errorsFound, 0)
     }
 
+    func testWithoutHistoryKeepsThePositionButNotUndo() {
+        var game = makeGame()
+        game.setDigit(4, at: 2)
+        game.toggleNote(1, at: 3)
+        game.elapsed = 42
+        let bare = game.withoutHistory
+        XCTAssertEqual(bare.entries, game.entries)
+        XCTAssertEqual(bare.notes, game.notes)
+        XCTAssertEqual(bare.elapsed, 42)
+        XCTAssertFalse(bare.canUndo)
+        XCTAssertFalse(bare.canRedo)
+    }
+
     func testUndoClearsErrorMark() {
         var game = makeGame()
         game.setDigit(1, at: 3)

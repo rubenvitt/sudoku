@@ -114,6 +114,9 @@ struct MenuView: View {
             daily.refresh()
         }
         .onChange(of: scenePhase) { if scenePhase == .active { daily.refresh() } } // a new day may have begun
+        .onReceive(NotificationCenter.default.publisher(for: .cloudGameDidChange)) { _ in saved = store.loadGame() }
+        // A daily puzzle solved on another device shows as solved here too.
+        .onReceive(NotificationCenter.default.publisher(for: .cloudProgressDidChange)) { _ in daily.refresh() }
         .onChange(of: variantID, initial: true) { stock.fillAll(variant) }
         .confirmationDialog("Aktuelles Spiel verwerfen?", isPresented: .init(
             get: { pendingDiscard != nil }, set: { if !$0 { pendingDiscard = nil } }

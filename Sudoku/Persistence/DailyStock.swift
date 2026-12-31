@@ -6,6 +6,9 @@ import SudokuEngine
 struct DailyResult: Codable, Equatable, Sendable {
     let elapsed: TimeInterval
     let hints: Int
+
+    /// Faster wins; at the same time, fewer hints.
+    func isFaster(than other: DailyResult) -> Bool { (elapsed, hints) < (other.elapsed, other.hints) }
 }
 
 /// Today's puzzle, worked out ahead so the daily card starts without waiting, and the days already solved.

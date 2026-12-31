@@ -8,7 +8,8 @@ Was im Repo vorbereitet ist und was nur in App Store Connect geht.
 |---|---|
 | App-Icon hell, dunkel, getönt | `Sudoku/Assets.xcassets/AppIcon.appiconset`, Quellen in `design/` |
 | Version (`MARKETING_VERSION`), Kategorie Rätselspiele | `project.yml` |
-| Datenschutz-Manifest (keine Daten, kein Tracking) | `Sudoku/PrivacyInfo.xcprivacy` |
+| Datenschutz-Manifest (keine Daten, kein Tracking; Gründe für Dateidatum und UserDefaults) | `Sudoku/PrivacyInfo.xcprivacy` |
+| iCloud-Schlüsselwertspeicher für Spiel, Statistik, gelöste Tagesrätsel und Übungen (bleibt „Keine Daten erhoben“, Apple gleicht ab, der Entwickler sieht nichts) | `Sudoku/Sudoku.entitlements`, `Sudoku/Persistence/Cloud.swift` |
 | Exportkontrolle: keine Verschlüsselung | `ITSAppUsesNonExemptEncryption = NO` in `project.yml` |
 | Texte Deutsch, Englisch, Französisch, Spanisch, Italienisch, Japanisch, Koreanisch, Niederländisch, Portugiesisch (Brasilien) (Name, Untertitel, Beschreibung, Schlüsselwörter, Werbetext, URLs) | `fastlane/metadata/de-DE`, `en-US`, `fr-FR`, `es-ES`, `it`, `ja`, `ko`, `nl-NL`, `pt-BR` |
 | App-Texte in denselben neun Sprachen (String Catalogs) | `Sudoku/Localizable.xcstrings`, `Sudoku/InfoPlist.xcstrings`, Tipp-Texte in `Packages/SudokuEngine/Sources/SudokuEngine/Localizable.xcstrings` |

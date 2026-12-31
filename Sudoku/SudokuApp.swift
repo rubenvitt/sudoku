@@ -32,6 +32,7 @@ struct SudokuApp: App {
         _exercises = State(initialValue: ExerciseStock(store: store))
         _daily = State(initialValue: DailyStock(store: store, fixed: fixed))
         self.store = store
+        if let cloud = store.cloud as? UbiquitousStore { cloud.startSyncing(store) }
     }
 
     var body: some Scene {
@@ -42,6 +43,9 @@ struct SudokuApp: App {
                 .environment(daily)
                 .environment(\.accent, accent.color)
                 .tint(accent.color)
+                .onReceive(NotificationCenter.default.publisher(for: .cloudProgressDidChange)) { _ in
+                    exercises.reloadProgress()
+                }
         }
     }
 }
