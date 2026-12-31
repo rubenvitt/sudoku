@@ -46,35 +46,10 @@ extension Board {
     /// can still take, the digit sets that reach the sum say what fits between them and what is left for the cells outside.
     func sandwich(_ visit: Visit) {
         let variant = layout.variant
-        let one = digitBit(1), nine = digitBit(9)
-        let middle: CandidateMask = 0x1FF & ~one & ~nine
         for clue in variant.sandwiches {
             let line = variant.cells(of: clue)
             guard line.contains(where: { cells[$0] == 0 }) else { continue }
-            let options = line.map { cells[$0] == 0 ? cand[$0] : digitBit(Int(cells[$0])) }
-            var possible = [CandidateMask](repeating: 0, count: 9)
-            for p in 0..<9 where options[p] & one != 0 {
-                for q in 0..<9 where q != p && options[q] & nine != 0 {
-                    let low = min(p, q), high = max(p, q)
-                    let between = Array(low + 1 ..< high)
-                    let outside = (0..<9).filter { $0 != p && $0 != q && ($0 < low || $0 > high) }
-                    let reachable = between.reduce(CandidateMask(0)) { $0 | options[$1] } & middle
-                    var fits = false
-                    for set in digitCombinations[between.count][clue.sum] where set & ~reachable == 0 {
-                        let rest = middle & ~set
-                        // Every cell between needs a digit of the set, every cell outside one of the rest.
-                        guard between.allSatisfy({ options[$0] & set != 0 }), outside.allSatisfy({ options[$0] & rest != 0 })
-                        else { continue }
-                        fits = true
-                        for i in between { possible[i] |= options[i] & set }
-                        for i in outside { possible[i] |= options[i] & rest }
-                    }
-                    if fits {
-                        possible[p] |= one
-                        possible[q] |= nine
-                    }
-                }
-            }
+            let possible = sandwichFillings(line.map { cells[$0] == 0 ? cand[$0] : digitBit(Int(cells[$0])) }, sum: clue.sum)
             var eliminations: [(cell: Int, digit: Int)] = []
             for (i, c) in line.enumerated() where cells[c] == 0 {
                 eliminations += digits(cand[c] & ~possible[i]).map { (cell: c, digit: $0) }
@@ -89,6 +64,39 @@ extension Board {
             if visit(step) { return }
         }
     }
+}
+
+/// Per cell of a row or column, the digits it takes in at least one way to reach the Sandwich `sum`, given `options`, the
+/// digits each of its nine cells may still hold. All zero when no way is left. For each place the 1 and the 9 can take,
+/// the digit sets adding up to `sum` say what fits between them and what is left for the cells outside.
+func sandwichFillings(_ options: [CandidateMask], sum: Int) -> [CandidateMask] {
+    let one = digitBit(1), nine = digitBit(9)
+    let middle: CandidateMask = 0x1FF & ~one & ~nine
+    var possible = [CandidateMask](repeating: 0, count: 9)
+    for p in 0..<9 where options[p] & one != 0 {
+        for q in 0..<9 where q != p && options[q] & nine != 0 {
+            let low = min(p, q), high = max(p, q)
+            let between = low + 1 ..< high
+            let reachable = between.reduce(CandidateMask(0)) { $0 | options[$1] } & middle
+            var fits = false
+            for set in digitCombinations[between.count][sum] where set & ~reachable == 0 {
+                let rest = middle & ~set
+                // Every cell between needs a digit of the set, every cell outside one of the rest.
+                guard between.allSatisfy({ options[$0] & set != 0 }),
+                      (0..<9).allSatisfy({ $0 == p || $0 == q || between.contains($0) || options[$0] & rest != 0 })
+                else { continue }
+                fits = true
+                for i in 0..<9 where i != p && i != q {
+                    possible[i] |= options[i] & (between.contains(i) ? set : rest)
+                }
+            }
+            if fits {
+                possible[p] |= one
+                possible[q] |= nine
+            }
+        }
+    }
+    return possible
 }
 
 /// Random arrows laid over a solution: a circle and a shaft of two to four cells whose digits add up to the circle's.

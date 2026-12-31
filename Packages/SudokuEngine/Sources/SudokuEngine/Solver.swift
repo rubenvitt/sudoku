@@ -98,6 +98,10 @@ private struct Search {
     private let arrows: [Arrow]
     /// Per cell: its row's and its column's Sandwich sum, -1 where the line has none.
     private let sandwichOf: [(row: Int, column: Int)]
+    /// The cells and sum of every Sandwich clue.
+    private let sandwichLines: [(cells: [Int], sum: Int)]
+    /// Per cell: the digits its Sandwich lines leave it at this node of the search; all nine off those lines.
+    private var sandwichMask = [CandidateMask](repeating: 0x1FF, count: 81)
     private var valid = true
 
     init(_ grid: Grid, _ variant: Variant, limit: Int, maxNodes: Int = .max) {
@@ -127,6 +131,7 @@ private struct Search {
             if sandwich.isRow { rowSum[sandwich.line] = sandwich.sum } else { columnSum[sandwich.line - 9] = sandwich.sum }
         }
         sandwichOf = (0..<81).map { (row: rowSum[$0 / 9], column: columnSum[$0 % 9]) }
+        sandwichLines = variant.sandwiches.map { (cells: variant.cells(of: $0), sum: $0.sum) }
         for cell in 0..<81 where cells[cell] != 0 {
             let bit: CandidateMask = 1 << (cells[cell] - 1)
             if groupMask(cell) & bit == 0 || relationMask(cell) & bit == 0 { valid = false }
@@ -160,6 +165,15 @@ private struct Search {
     /// Whether `digit` in `cell` leaves its arrows able to add up and keeps the Sandwich sums of its row and column.
     /// Loose while cells are open, exact once an arrow or a line is full, so a finished grid keeps every rule.
     private func fitsArrowsAndSandwiches(_ cell: Int, _ digit: UInt8) -> Bool {
+        guard fitsArrows(cell, digit) else { return false }
+        let (rowSum, columnSum) = sandwichOf[cell]
+        if rowSum >= 0 && !fitsSandwich(row: true, cell, rowSum, digit) { return false }
+        if columnSum >= 0 && !fitsSandwich(row: false, cell, columnSum, digit) { return false }
+        return true
+    }
+
+    /// Whether `digit` in `cell` leaves its arrows able to add up; exact once an arrow is full.
+    private func fitsArrows(_ cell: Int, _ digit: UInt8) -> Bool {
         for a in arrowsOf[cell] {
             let arrow = arrows[a]
             let circle = arrow.circle == cell ? Int(digit) : Int(cells[arrow.circle])
@@ -175,9 +189,21 @@ private struct Search {
                 return false
             }
         }
-        let (rowSum, columnSum) = sandwichOf[cell]
-        if rowSum >= 0 && !fitsSandwich(row: true, cell, rowSum, digit) { return false }
-        if columnSum >= 0 && !fitsSandwich(row: false, cell, columnSum, digit) { return false }
+        return true
+    }
+
+    /// Narrows `sandwichMask` to what each Sandwich line still allows, with the group candidates of its open cells as
+    /// their options: the same reasoning as the Sandwich hint, which prunes far earlier than waiting for the 1 and the 9.
+    /// False when a line has no way left.
+    private mutating func narrowSandwiches() -> Bool {
+        guard !sandwichLines.isEmpty else { return true }
+        for line in sandwichLines { for cell in line.cells { sandwichMask[cell] = 0x1FF } }
+        for line in sandwichLines {
+            let options = line.cells.map { cells[$0] == 0 ? groupMask($0) & relationMask($0) : CandidateMask(1) << (cells[$0] - 1) }
+            let possible = sandwichFillings(options, sum: line.sum)
+            if possible.allSatisfy({ $0 == 0 }) { return false }
+            for (i, cell) in line.cells.enumerated() { sandwichMask[cell] &= possible[i] }
+        }
         return true
     }
 
@@ -219,9 +245,9 @@ private struct Search {
     /// Group candidates, minus digits that break a thermometer, dot, arrow or Sandwich sum or leave the cell's cage
     /// unable to reach its sum.
     private func mask(_ cell: Int) -> CandidateMask {
-        var m = groupMask(cell) & relationMask(cell)
-        if !arrowsOf[cell].isEmpty || sandwichOf[cell].row >= 0 || sandwichOf[cell].column >= 0 {
-            for d in 1...9 where m & 1 << (d - 1) != 0 && !fitsArrowsAndSandwiches(cell, UInt8(d)) { m &= ~(1 << (d - 1)) }
+        var m = groupMask(cell) & relationMask(cell) & sandwichMask[cell]
+        if !arrowsOf[cell].isEmpty {
+            for d in 1...9 where m & 1 << (d - 1) != 0 && !fitsArrows(cell, UInt8(d)) { m &= ~(1 << (d - 1)) }
         }
         let k = cageOf[cell]
         guard k >= 0 else { return m }
@@ -242,7 +268,7 @@ private struct Search {
 
     private mutating func descend(shuffle: Bool, using rng: inout some RandomNumberGenerator) {
         nodes += 1
-        guard nodes <= maxNodes else { return }
+        guard nodes <= maxNodes, narrowSandwiches() else { return }
         var best = -1, bestMask: CandidateMask = 0, bestCount = 10
         for cell in 0..<81 where cells[cell] == 0 {
             let m = mask(cell)
