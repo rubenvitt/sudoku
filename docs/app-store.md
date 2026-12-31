@@ -41,10 +41,9 @@ Diese Angaben gibt es nicht über den API-Schlüssel:
 
 1. **App-Datenschutz:** „Keine Daten erhoben" auswählen und veröffentlichen. Datenschutz-URL ist schon in den Texten (`PRIVACY.md`, Repo ist öffentlich).
 2. **Altersfreigabe:** Fragebogen überall mit „Nein" bzw. „Keine" → 4+.
-3. **Vertrag für bezahlte Apps:** unter *Business* (früher „Verträge, Steuern und Bankverbindungen") den Paid Apps Agreement annehmen, Bankkonto und Steuerformulare (W-8BEN für Deutschland) eintragen. Ohne aktiven Vertrag lässt sich kein Preis über 0 € setzen.
-4. **Preis und Verfügbarkeit:** Grundpreis 1,49 € (Deutschland als Basisland, die anderen Länder rechnet Apple um), Länder wählen. Einmalkauf, keine In-App-Käufe.
-5. **Name prüfen.** In App Store Connect heißt die App „Griffel Sudoku" (`name.txt` muss dazu passen, sonst benennt der Upload sie um). Auf dem Homescreen heißt die App weiter „Sudoku".
-6. Danach Workflow **App Store** mit `submit` = `einreichen` starten, nach der Freigabe **Version veröffentlichen**.
+3. **Preis und Verfügbarkeit:** „Kostenlos“, alle Länder. Seit 11.11.2026 ist die App gratis: keine Preise, keine In-App-Käufe. Der Händlerstatus (DSA) steht deshalb auf „kein Händler“; käme je etwas Kostenpflichtiges dazu, müsste er zurück auf „Händler“.
+4. **Name prüfen.** In App Store Connect heißt die App „Griffel Sudoku" (`name.txt` muss dazu passen, sonst benennt der Upload sie um). Auf dem Homescreen heißt die App weiter „Sudoku".
+5. Danach Workflow **App Store** mit `submit` = `einreichen` starten, nach der Freigabe **Version veröffentlichen**.
 
 ## Hinweise für die Prüfung
 
