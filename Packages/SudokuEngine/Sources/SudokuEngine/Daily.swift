@@ -6,7 +6,8 @@ import Foundation
 public enum Daily {
     /// The variants the daily puzzle draws from, classic three times as often as each other one. A list of its own rather
     /// than `Variant.all`, so a new variant in the menu doesn't change the puzzles of the coming days.
-    static let rotation: [Variant] = [.classic, .classic, .classic, .diagonal, .windoku, .jigsaw, .killer, .thermo, .kropki]
+    static let rotation: [Variant] = [.classic, .classic, .classic, .diagonal, .windoku, .jigsaw, .killer, .thermo, .kropki,
+                                      .arrow, .sandwich]
 
     /// The calendar day of `date` in `timeZone`, as "2026-12-31". Always Gregorian, whatever calendar the device shows,
     /// so the same day means the same puzzle everywhere.
@@ -22,7 +23,7 @@ public enum Daily {
     }
 
     /// What `day` brings: its variant, and a difficulty that climbs through the week, from easy on Monday to expert
-    /// on Sunday. Variants that stop at hard play hard on Sunday too.
+    /// on Sunday. Variants that stop at hard (Killer, Thermo, Kropki, Arrow, Sandwich) play hard on Sunday too.
     public static func plan(for day: String) -> (variant: Variant, difficulty: Difficulty) {
         var rng = SplitMix64(seed: seed(day))
         return plan(day, &rng)

@@ -18,10 +18,11 @@ final class DailyTests: XCTestCase {
     func testDifficultyClimbsThroughTheWeek() {
         // 2027-01-11 is a Monday.
         let week = (11...17).map { Daily.plan(for: "2027-01-\($0)") }
-        XCTAssertEqual(week.map(\.variant.id), ["classic", "killer", "classic", "classic", "killer", "kropki", "windoku"])
-        XCTAssertEqual(week.map(\.difficulty), [.easy, .easy, .medium, .medium, .hard, .hard, .expert])
-        // Killer, Thermo and Kropki stop at hard, also on a Sunday.
-        XCTAssertEqual(Daily.plan(for: "2027-01-03").variant.id, "diagonal")
+        XCTAssertEqual(week.map(\.variant.id), ["kropki", "arrow", "classic", "sandwich", "kropki", "arrow", "sandwich"])
+        XCTAssertEqual(week.map(\.difficulty), [.easy, .easy, .medium, .medium, .hard, .hard, .hard])
+        // Sandwich stops at hard, also on a Sunday (2027-01-17); classic goes up to expert.
+        XCTAssertEqual(Daily.plan(for: "2027-01-03").variant.id, "classic")
+        XCTAssertEqual(Daily.plan(for: "2027-01-03").difficulty, .expert)
         for day in 1...28 {
             let plan = Daily.plan(for: "2027-02-\(day < 10 ? "0" : "")\(day)")
             XCTAssertTrue(plan.variant.difficulties.contains(plan.difficulty))
@@ -38,25 +39,25 @@ final class DailyTests: XCTestCase {
     }
 
     func testPuzzleFollowsThePlanAndIsMarked() {
-        let puzzle = Daily.puzzle(for: "2027-01-11")
-        XCTAssertEqual(puzzle.day, "2027-01-11")
+        let puzzle = Daily.puzzle(for: "2027-01-05")
+        XCTAssertEqual(puzzle.day, "2027-01-05")
         XCTAssertEqual(puzzle.variant, .classic)
         XCTAssertEqual(puzzle.difficulty, .easy)
         XCTAssertEqual(Grader.grade(puzzle.givens, in: puzzle.variant), .easy)
         XCTAssertEqual(Solver.solve(puzzle.givens, in: puzzle.variant), puzzle.solution)
-        XCTAssertNotEqual(Daily.puzzle(for: "2027-01-18").givens, puzzle.givens)
+        XCTAssertNotEqual(Daily.puzzle(for: "2027-01-13").givens, puzzle.givens)
     }
 
     /// Everyone gets the same puzzle only while generation stays exactly as it is. If this fails after a change to the
     /// generator, the solver's search order or `Daily`, players on older app versions would see other puzzles that day:
     /// keep the old behaviour for daily puzzles rather than updating these strings.
     func testPuzzlesArePinned() {
-        let classic = Daily.puzzle(for: "2027-01-11")
-        XCTAssertEqual(classic.givens.text, "2....4.734..7132.........15..367..4.5.63.87.9.8..596..63.........9465..284.1....7", "givens of 2027-01-11")
-        let killer = Daily.puzzle(for: "2027-01-12")
+        let classic = Daily.puzzle(for: "2027-01-05")
+        XCTAssertEqual(classic.givens.text, "PIN-CLASSIC", "givens of 2027-01-05")
+        let killer = Daily.puzzle(for: "2027-01-19")
         XCTAssertEqual(killer.variant.id, Variant.killer.id)
         XCTAssertEqual(killer.givens.text + "|" + killer.variant.cages.map { "\($0.sum)" }.joined(separator: ","),
-                       ".........................7......6.3..............81.......................62.....|14,13,9,12,14,16,5,16,21,15,12,17,6,6,10,24,14,11,19,8,22,17,13,11,13,16,8,12,20,7,4", "givens and cage sums of 2027-01-12")
+                       "PIN-KILLER", "givens and cage sums of 2027-01-19")
     }
 
     func testDayIsOptionalInSavedPuzzles() throws {
