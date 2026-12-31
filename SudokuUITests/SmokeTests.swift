@@ -26,6 +26,20 @@ final class SmokeTests: XCTestCase {
         XCTAssertFalse(next.exists, "a fresh exercise")
     }
 
+    /// Menu → today's puzzle → back: the card then goes on with it instead of starting it again.
+    @MainActor
+    func testDailyPuzzleStartsAndContinues() {
+        let app = launch(["-uiTestFixedPuzzle"])
+        let card = app.buttons["daily"]
+        scrollTo(card, in: app).tap()
+        XCTAssertTrue(app.buttons["Zeile 1, Spalte 3, leer"].waitForExistence(timeout: 5))
+        app.navigationBars.buttons["Sudoku"].tap()
+        XCTAssertTrue(scrollTo(card, in: app).waitForExistence(timeout: 5))
+        XCTAssertTrue((card.value as? String)?.hasPrefix("Leicht · ") == true, "the card shows the running game")
+        card.tap()
+        XCTAssertTrue(app.buttons["Zeile 1, Spalte 3, leer"].waitForExistence(timeout: 5), "no discard question")
+    }
+
     /// Swipes up until `element` can be tapped, for screens taller than the device.
     @MainActor
     private func scrollTo(_ element: XCUIElement, in app: XCUIApplication) -> XCUIElement {
@@ -139,7 +153,7 @@ final class SmokeTests: XCTestCase {
         sleep(1)
         attachScreenshot("4-Tipp")
 
-        app.navigationBars.buttons.firstMatch.tap()
+        app.navigationBars.buttons["Sudoku"].tap()
         XCTAssertTrue(app.buttons["continue"].waitForExistence(timeout: 5))
         attachScreenshot("5-Menü")
 
@@ -233,6 +247,38 @@ final class SmokeTests: XCTestCase {
         XCTAssertTrue(app.buttons["practiseTechnique"].exists)
     }
 
+    /// Arrow and Sandwich games show their arrows and sums to VoiceOver and take digits like any other.
+    @MainActor
+    func testArrowAndSandwichGames() {
+        var app = launch(["-uiTestFixedPuzzle"])
+        pickVariant("arrow", in: app)
+        app.buttons["difficulty-easy"].tap()
+        let circle = app.buttons["Zeile 1, Spalte 4, leer, Pfeilkreis, Pfeil mit 2 Feldern, weiter in Zeile 1, Spalte 3"]
+        XCTAssertTrue(circle.waitForExistence(timeout: 5))
+        circle.tap()
+        app.buttons["Ziffer 6"].tap()
+        XCTAssertTrue(app.buttons["cell-3"].label.hasPrefix("Zeile 1, Spalte 4, 6, Pfeilkreis"), app.buttons["cell-3"].label)
+        XCTAssertTrue(app.buttons["cell-2"].label.contains("Pfeil, Feld 1 von 2, Kreis in Zeile 1, Spalte 4"),
+                      app.buttons["cell-2"].label)
+
+        // A fresh launch starts with an empty store, so the new game needs no discarding.
+        app.terminate()
+        app = launch(["-uiTestFixedPuzzle"])
+        pickVariant("sandwich", in: app)
+        app.buttons["difficulty-easy"].tap()
+        XCTAssertTrue(app.staticTexts["Sandwich-Summe Zeile 4: 13"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Sandwich-Summe Spalte 7: 35"].exists)
+        app.buttons["Zeile 1, Spalte 3, leer"].tap()
+        app.buttons["Ziffer 4"].tap()
+        XCTAssertTrue(app.buttons["Zeile 1, Spalte 3, 4"].waitForExistence(timeout: 5), "the grid takes taps inside the sums")
+        attachScreenshot("Sandwich")
+
+        // The app remembers the variant, and the other tests start classic games.
+        app.terminate()
+        app = launch(["-uiTestFixedPuzzle"])
+        pickVariant("classic", in: app)
+    }
+
     /// The statistics start empty and count a started game.
     @MainActor
     func testStatisticsCountAStartedGame() {
@@ -243,7 +289,7 @@ final class SmokeTests: XCTestCase {
         pickVariant("classic", in: app) // also checks that the variant card and tiles carry their identifiers
         app.buttons["difficulty-easy"].tap()
         XCTAssertTrue(app.buttons["cell-2"].waitForExistence(timeout: 5))
-        app.navigationBars.buttons.firstMatch.tap()
+        app.navigationBars.buttons["Sudoku"].tap()
         app.buttons["statistics"].tap()
         let row = app.descendants(matching: .any)["statistics-easy"]
         XCTAssertTrue(row.waitForExistence(timeout: 5))

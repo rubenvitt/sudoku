@@ -4,15 +4,23 @@ import SudokuEngine
 struct MenuView: View {
     let store: Store
     @Environment(PuzzleStock.self) private var stock
+    @Environment(DailyStock.self) private var daily
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var saved: Game?
     @State private var path: [Session] = []
-    @State private var pendingDiscard: Difficulty?
-    @State private var starting: Difficulty?
+    @State private var pendingDiscard: PendingStart?
+    @State private var starting: PendingStart?
     @State private var choosingAccent = false
     @State private var showingStatistics = false
     @AppStorage("variant") private var variantID = Variant.classic.id
     @Environment(\.accent) private var accent
+
+    /// A start that replaces the saved game, so it asks first; also what is starting while its puzzle arrives.
+    enum PendingStart: Hashable {
+        case game(Difficulty)
+        case daily
+    }
 
     struct Session: Hashable {
         let id = UUID()
@@ -52,7 +60,7 @@ struct MenuView: View {
                     // Leaving saves the game first, so reloading afterwards shows the current time.
                     GameView(game: session.game, store: store,
                              onNewGame: { start($0, variant: session.game.puzzle.variant.offered) },
-                             onMenu: { path.removeAll() }, onLeave: { saved = store.loadGame() })
+                             onMenu: { path.removeAll() }, onLeave: { saved = store.loadGame(); daily.refresh() })
                         .id(session.id)
                 }
         }
@@ -76,6 +84,18 @@ struct MenuView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 12) {
+                    HStack(alignment: .firstTextBaseline) {
+                        Text("Tagesrätsel").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                        Spacer()
+                        Text(Date.now, format: .dateTime.weekday(.wide).day().month(.wide))
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(.horizontal, 4)
+                    dailyCard
+                }
+
+                VStack(alignment: .leading, spacing: 12) {
                     Text("Techniken üben").font(.title2.bold()).accessibilityAddTraits(.isHeader)
                         .padding(.horizontal, 4)
                     PracticeEntry()
@@ -89,12 +109,24 @@ struct MenuView: View {
             .frame(maxWidth: .infinity)
         }
         .background(Color(.systemGroupedBackground))
-        .onAppear { saved = store.loadGame() }
+        .onAppear {
+            saved = store.loadGame()
+            daily.refresh()
+        }
+        .onChange(of: scenePhase) { if scenePhase == .active { daily.refresh() } } // a new day may have begun
+        .onReceive(NotificationCenter.default.publisher(for: .cloudGameDidChange)) { _ in saved = store.loadGame() }
+        // A daily puzzle solved on another device shows as solved here too.
+        .onReceive(NotificationCenter.default.publisher(for: .cloudProgressDidChange)) { _ in daily.refresh() }
         .onChange(of: variantID, initial: true) { stock.fillAll(variant) }
         .confirmationDialog("Aktuelles Spiel verwerfen?", isPresented: .init(
             get: { pendingDiscard != nil }, set: { if !$0 { pendingDiscard = nil } }
-        ), titleVisibility: .visible, presenting: pendingDiscard) { difficulty in
-            Button("Verwerfen und \(difficulty.title) starten", role: .destructive) { start(difficulty, variant: variant) }
+        ), titleVisibility: .visible, presenting: pendingDiscard) { pending in
+            switch pending {
+            case let .game(difficulty):
+                Button("Verwerfen und \(difficulty.title) starten", role: .destructive) { start(difficulty, variant: variant) }
+            case .daily:
+                Button("Verwerfen und Tagesrätsel starten", role: .destructive) { startDaily() }
+            }
         } message: { _ in
             Text("Dein laufendes Spiel geht dabei verloren.")
         }
@@ -136,7 +168,7 @@ struct MenuView: View {
 
     private func difficultyButton(_ difficulty: Difficulty) -> some View {
         Button {
-            if saved != nil { pendingDiscard = difficulty } else { start(difficulty, variant: variant) }
+            if saved != nil { pendingDiscard = .game(difficulty) } else { start(difficulty, variant: variant) }
         } label: {
             HStack(spacing: 16) {
                 Image(systemName: difficulty.symbol)
@@ -151,7 +183,7 @@ struct MenuView: View {
                         .multilineTextAlignment(.leading)
                 }
                 Spacer(minLength: 0)
-                if starting == difficulty {
+                if starting == .game(difficulty) {
                     ProgressView()
                 } else {
                     DifficultyMeter(level: difficulty.level, color: difficulty.color)
@@ -174,15 +206,87 @@ struct MenuView: View {
 
     private func start(_ difficulty: Difficulty, variant: Variant) {
         guard starting == nil else { return } // one tap, one puzzle
-        starting = difficulty
-        Task {
-            let game = Game(puzzle: await stock.take(difficulty, variant: variant))
-            try? store.save(game) // a failed save only loses the resume option
-            store.updateStatistics { $0.recordStart(game.puzzle) }
-            starting = nil
-            saved = game
-            path = [Session(game: game)]
+        starting = .game(difficulty)
+        Task { begin(Game(puzzle: await stock.take(difficulty, variant: variant))) }
+    }
+
+    private func startDaily() {
+        guard starting == nil else { return }
+        starting = .daily
+        Task { begin(Game(puzzle: await daily.take())) }
+    }
+
+    private func begin(_ game: Game) {
+        try? store.save(game) // a failed save only loses the resume option
+        store.updateStatistics { $0.recordStart(game.puzzle) }
+        starting = nil
+        saved = game
+        path = [Session(game: game)]
+    }
+
+    /// Today's puzzle: start it, go on with it, or see how it went. Solved, it rests until tomorrow.
+    private var dailyCard: some View {
+        let plan = daily.plan
+        let result = daily.todaysResult
+        let isSaved = saved?.puzzle.day == daily.today
+        let isWaiting = !isSaved && (starting == .daily || daily.puzzle == nil)
+        let kind = plan.variant == .classic ? plan.difficulty.title : "\(plan.variant.title) · \(plan.difficulty.title)"
+        let status: String = if let result {
+            String(localized: "Heute gelöst in \(result.elapsed.clock)")
+        } else if isSaved, let saved {
+            "\(kind) · \(saved.elapsed.clock)"
+        } else {
+            kind
         }
+        return Button {
+            if isSaved, let saved {
+                path = [Session(game: saved)]
+            } else if saved != nil {
+                pendingDiscard = .daily
+            } else {
+                startDaily()
+            }
+        } label: {
+            HStack(spacing: 16) {
+                Image(systemName: "calendar")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 48, height: 48)
+                    .background(accent.gradient, in: .rect(cornerRadius: 12, style: .continuous))
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Tagesrätsel").font(.headline)
+                    Text(status).font(.subheadline.monospacedDigit()).foregroundStyle(.secondary)
+                    Text("Jeden Tag ein neues Rätsel – für alle dasselbe.")
+                        .font(.footnote)
+                        .foregroundStyle(.tertiary)
+                        .lineLimit(2)
+                        .multilineTextAlignment(.leading)
+                }
+                Spacer(minLength: 0)
+                if result != nil {
+                    Image(systemName: "checkmark.circle.fill")
+                        .font(.title2)
+                        .foregroundStyle(.green)
+                } else if isWaiting {
+                    ProgressView()
+                } else {
+                    Image(systemName: isSaved ? "play.circle.fill" : "chevron.right")
+                        .font(isSaved ? .title2 : .headline)
+                        .foregroundStyle(isSaved ? AnyShapeStyle(accent) : AnyShapeStyle(.tertiary))
+                }
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, minHeight: 76, alignment: .leading)
+            .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 20, style: .continuous))
+            .contentShape(.rect(cornerRadius: 20, style: .continuous))
+        }
+        .buttonStyle(PressableStyle())
+        // Solved, it waits for tomorrow; while its puzzle is being made, a tap would only wait as well.
+        .disabled(result != nil || starting != nil || (daily.puzzle == nil && !isSaved))
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Tagesrätsel")
+        .accessibilityValue(status)
+        .accessibilityIdentifier("daily")
     }
 }
 

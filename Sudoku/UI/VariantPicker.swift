@@ -120,13 +120,15 @@ struct VariantSheet: View {
 }
 
 /// A miniature board that shows what sets the variant apart: tinted diagonals or windows, Jigsaw regions,
-/// Killer cages, thermometers, Kropki dots. All but the first two draw a sample, since every puzzle brings its own.
+/// Killer cages, thermometers, Kropki dots, arrows, Sandwich rows. All but the first two draw a sample, since every
+/// puzzle brings its own.
 struct VariantPreview: View {
     let variant: Variant
     @Environment(\.accent) private var accent
 
     var body: some View {
         let shown = Self.sample(for: variant)
+        let sandwich = variant.id == Variant.sandwich.id ? Self.sandwichSample : []
         Canvas { context, size in
             let side = min(size.width, size.height)
             let step = side / 9
@@ -139,6 +141,14 @@ struct VariantPreview: View {
                                style: StrokeStyle(lineWidth: 1, lineCap: .round))
             }
             shown.drawThermos(in: context, side: side, color: accent.opacity(0.55))
+            shown.drawArrows(in: context, side: side, color: accent, lineWidth: 1)
+            // Sums can't be read at this size: a row and a column show their 1 and 9 strong and what lies between light.
+            for (cells, ends) in sandwich {
+                for cell in cells {
+                    let rect = CGRect(x: CGFloat(cell % 9) * step, y: CGFloat(cell / 9) * step, width: step, height: step)
+                    context.fill(Path(rect), with: .color(accent.opacity(ends.contains(cell) ? 0.85 : 0.3)))
+                }
+            }
             context.stroke(shown.regionBorders(side: side), with: .color(Color(.label).opacity(0.7)),
                            style: StrokeStyle(lineWidth: 1, lineCap: .square))
             shown.drawDots(in: context, side: side, ink: Color(.label), size: 0.55)
@@ -149,7 +159,14 @@ struct VariantPreview: View {
         .accessibilityHidden(true)
     }
 
-    /// What the preview draws for `variant`: the variant itself, or for Jigsaw, Killer, Thermo and Kropki a typical puzzle's shape.
+    /// A row and a column of a Sandwich sample: the cells from the 1 to the 9, and those two.
+    private static let sandwichSample: [(cells: [Int], ends: Set<Int>)] = [
+        (cells: Array(19...24), ends: [19, 24]),
+        (cells: [42, 51, 60, 69], ends: [42, 69]),
+    ]
+
+    /// What the preview draws for `variant`: the variant itself, or for Jigsaw, Killer, Thermo, Kropki and Arrow a typical
+    /// puzzle's shape.
     static func sample(for variant: Variant) -> Variant {
         switch variant.id {
         case Variant.jigsaw.id:
@@ -188,6 +205,13 @@ struct VariantPreview: View {
             Variant(id: variant.id, rows: variant.rows, columns: variant.columns, regions: variant.regions, extras: [], dots: [
                 Dot(0, 1, .white), Dot(10, 19, .black), Dot(22, 23, .white), Dot(15, 16, .black), Dot(30, 39, .black),
                 Dot(42, 43, .white), Dot(51, 60, .white), Dot(57, 58, .black), Dot(64, 73, .white), Dot(69, 70, .white),
+            ])
+        case Variant.arrow.id:
+            Variant(id: variant.id, rows: variant.rows, columns: variant.columns, regions: variant.regions, extras: [], arrows: [
+                Arrow(circle: 10, shaft: [11, 12, 13]),
+                Arrow(circle: 25, shaft: [34, 43]),
+                Arrow(circle: 55, shaft: [56, 65]),
+                Arrow(circle: 70, shaft: [61, 52]),
             ])
         default:
             variant

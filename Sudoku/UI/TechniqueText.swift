@@ -19,7 +19,7 @@ extension Technique {
         case .xWing: String(localized: "Passt eine Ziffer in zwei Zeilen nur in dieselben zwei Spalten, fällt sie im Rest dieser Spalten weg.")
         case .swordfish: String(localized: "Wie der X-Wing, mit drei Zeilen und drei Spalten.")
         case .xyWing: String(localized: "Ein Feld mit zwei Kandidaten zwingt eines von zwei Partnerfeldern zur selben Ziffer, also fällt sie überall weg, wo beide hinsehen.")
-        default: title // the Killer, Thermo and Kropki steps never come up in the practice room
+        default: title // the Killer, Thermo, Kropki, Arrow and Sandwich steps never come up in the practice room
         }
     }
 

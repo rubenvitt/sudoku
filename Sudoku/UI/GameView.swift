@@ -28,6 +28,8 @@ struct GameView: View {
     @State private var showsRule = false
     /// Set when the solve beat the best time so far, for the result card.
     @State private var isBestTime = false
+    /// Set once another device finished or replaced this game: leaving must not save it back over theirs.
+    @State private var isSuperseded = false
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.accent) private var accent
@@ -134,8 +136,10 @@ struct GameView: View {
                 game.elapsed += 1
             }
         }
-        .onChange(of: scenePhase) { if scenePhase != .active && !game.isSolved { save() } }
+        // Only on leaving active: coming back must not stamp the old state as newer than another device's moves.
+        .onChange(of: scenePhase) { old, _ in if old == .active && !game.isSolved { save() } }
         .onDisappear { save(); onLeave() }
+        .onReceive(NotificationCenter.default.publisher(for: .cloudGameDidChange)) { _ in takeOverFromCloud() }
     }
 
     /// The hint, with a way into the practice room when it names a technique that has a page there.
@@ -215,18 +219,21 @@ struct GameView: View {
     }
 
     private var board: some View {
-        GridView(game: game, selection: $selection, focus: focus, ink: ink)
-            .equatable()
-            .aspectRatio(1, contentMode: .fit)
-            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { gridFrame = $0 }
-            // Before `.frame`, so the layer covers exactly the grid and shares its coordinates.
-            .overlay {
-                ScribbleLayer(givens: givens, noteMode: noteMode, onInput: apply, inkColor: accent,
-                              onSelect: toggleSelection, onUndo: { history { $0.undo() } }, revisions: revisions,
-                              excluded: banner == nil ? .null
-                                  : bannerFrame.offsetBy(dx: -gridFrame.minX, dy: -gridFrame.minY))
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        // Sandwich sums stand outside the grid, so the grid and its Scribble layer shrink a little to make room.
+        SandwichFrame(variant: game.puzzle.variant) {
+            GridView(game: game, selection: $selection, focus: focus, ink: ink)
+                .equatable()
+                .aspectRatio(1, contentMode: .fit)
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { gridFrame = $0 }
+                // Before `.frame`, so the layer covers exactly the grid and shares its coordinates.
+                .overlay {
+                    ScribbleLayer(givens: givens, noteMode: noteMode, onInput: apply, inkColor: accent,
+                                  onSelect: toggleSelection, onUndo: { history { $0.undo() } }, revisions: revisions,
+                                  excluded: banner == nil ? .null
+                                      : bannerFrame.offsetBy(dx: -gridFrame.minX, dy: -gridFrame.minY))
+                }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     /// Tapping the selected cell again clears the selection, like a tap beside the grid.
@@ -317,6 +324,7 @@ struct GameView: View {
         if game.isSolved {
             try? store.deleteGame() // a leftover save only offers a finished game once more
             isBestTime = store.updateStatistics { $0.recordSolve(game) } ?? false // no badge for a record that wasn't kept
+            try? store.recordDaily(game) // without it the daily card offers the puzzle again
             return
         }
         if game.isFull { game.markErrors() }
@@ -352,8 +360,24 @@ struct GameView: View {
         AccessibilityNotification.Announcement(text).post()
     }
 
+    /// Another device moved on: continue its state of this puzzle, or go back to the menu if it ended the game
+    /// or started another one there.
+    private func takeOverFromCloud() {
+        guard !game.isSolved, !isSuperseded else { return }
+        if let newer = store.loadGame(), newer.puzzle == game.puzzle {
+            game = newer
+            ink = [:] // handwriting stays on the device it was written on
+            banner = nil
+            focus = []
+            revise(Array(0..<81))
+        } else {
+            isSuperseded = true
+            onMenu()
+        }
+    }
+
     private func save() {
-        guard !game.isSolved else { return } // the save was deleted on solve; never bring it back
+        guard !game.isSolved, !isSuperseded else { return } // the save was deleted on solve; never bring it back
         try? store.save(game, ink: ink) // nothing to offer the player beyond retrying on the next move
     }
 }
